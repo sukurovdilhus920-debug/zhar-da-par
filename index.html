@@ -18,7 +18,8 @@
 <link rel="preload" href="fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ruslan-display-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/old-standard-tt-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/dvor-poster.webp" as="image">
+<link rel="preload" href="media/krysha-poster.webp" as="image" media="(min-aspect-ratio:1/1)">
+<link rel="preload" href="media/krysha-tall-poster.webp" as="image" media="(max-aspect-ratio:1/1)">
 <style>
 /* Layout: fixed full-screen stage. Loader tile -> full-bleed dark hero with a chan built from sparks. 1u = 1px at 1440x900 */
 @font-face{font-family:'Inter';font-weight:100 700;font-display:block;src:url(fonts/inter-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -72,7 +73,7 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--amber);outline-offs
 .vid canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .vmedia{position:absolute;inset:0}
 .vmedia > *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.poster{background:url(media/dvor-poster.webp) center/cover no-repeat}
+.poster{background:url(media/krysha-poster.webp) center/cover no-repeat}
 #hv{transform:translateZ(0)}
 .vid::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--grow);
   background:linear-gradient(180deg,rgba(14,11,9,.62),rgba(14,11,9,.15) 14%,transparent 30%,transparent 76%,rgba(14,11,9,.4)),linear-gradient(90deg,rgba(14,11,9,.45),transparent 30%,transparent 46%,rgba(14,11,9,.62) 66%,rgba(14,11,9,.7))}
@@ -1034,6 +1035,18 @@ html.touch .vapor{--vs:250px}
 .sum-when.no{color:#f09a84}
 @media (max-aspect-ratio:1/1){.av{padding:13px}.av-hrs{grid-template-columns:repeat(8,minmax(0,1fr))}.av-hrs button{min-height:42px}}
 
+
+html .vid::after,html[data-time="night"] .vid::after{background:linear-gradient(180deg,rgba(6,8,14,.5),transparent 24%,transparent 78%,rgba(8,6,5,.4)),linear-gradient(90deg,rgba(6,8,14,.3),transparent 30%,transparent 52%,rgba(10,8,6,.4) 68%,rgba(10,8,6,.46))}
+.tlive p{text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.6)}
+/* night roofs: phones get their own tall film over the whole first screen */
+@media (max-aspect-ratio:1/1){
+  .vmedia{inset:0;left:0;top:0;width:100%;height:100%;aspect-ratio:auto;transform:none;-webkit-mask-image:none;mask-image:none}
+  .vmedia::before{display:none}
+  .poster{background-image:url(media/krysha-tall-poster.webp)}
+  .vid::before{background:linear-gradient(to bottom,rgba(8,10,16,.5),rgba(8,10,16,.28) 34%,transparent 50%,rgba(10,8,6,.1) 70%,rgba(10,8,6,.6))!important}
+  html .vid::after,html[data-time="night"] .vid::after{background:none}
+}
+
 html.js [data-rv]{opacity:0;transform:translate3d(var(--rvdx,0px),56px,0) rotate(var(--rvr,0deg));
   transition:opacity .8s cubic-bezier(.16,1,.3,1) var(--rvd,0ms),transform 1s cubic-bezier(.16,1,.3,1) var(--rvd,0ms),border-color .4s,box-shadow .4s}
 html.js [data-rv].in{opacity:1;transform:none}
@@ -1803,7 +1816,7 @@ function measure() {
   if (portrait) { const vw = Math.min(2.6 * W, 1.5 * H), vh = vw * 1080 / 1920; vrect = { x: W / 2 - vw / 2, y: .44 * H - vh / 2, w: vw, h: vh }; }
   else { const k = Math.max(W / 1920, H / 1080); vrect = { x: (W - 1920 * k) / 2, y: (H - 1080 * k) / 2, w: 1920 * k, h: 1080 * k }; }
   BIG = vrect.w * Math.min(devicePixelRatio || 1, 2) > 1400 && W > 560;
-  if (!hv.getAttribute('src')) hv.src = BIG ? 'media/dvor-1080.mp4' : 'media/dvor-720.mp4';
+  if (!hv.getAttribute('src') || hv._tall !== portrait) { hv._tall = portrait; hv._on = undefined; hv.src = portrait ? 'media/krysha-tall.mp4' : BIG ? 'media/krysha-1080.mp4' : 'media/krysha-720.mp4'; }
 }
 
 vid.style.clipPath = 'none';
@@ -1993,7 +2006,7 @@ addEventListener('load', () => geometry());
 if (RM) { stage.classList.add('seen'); start(); }
 else {
   /* the poster is enough to begin: the video joins in as soon as it is ready */
-  const im = new Image(); im.src = 'media/dvor-poster.webp';
+  const im = new Image(); im.src = portrait ? 'media/krysha-tall-poster.webp' : 'media/krysha-poster.webp';
   const seen = im.decode().catch(() => {}).then(() => stage.classList.add('seen'));
   Promise.all([document.fonts.ready, seen]).then(() => { measure(); ATM.size(); geometry(); start(); });
   setTimeout(() => { stage.classList.add('seen'); start(); }, 1800);
