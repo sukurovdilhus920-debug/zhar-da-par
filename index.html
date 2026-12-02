@@ -511,6 +511,8 @@ select option{color:#1a140c}
   .svc,.visit,.book,.rules,.foot{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .cal-d small .pf{display:none}
   .cal-d small .pc{display:inline}
+  .cal-d{padding-left:0;padding-right:0}
+  .cal-d small{font-size:max(9.5px,calc(10.5*var(--u)));letter-spacing:-.02em}
 }
 @media (max-aspect-ratio:1/1) and (min-width:600px){
   .rl-grid{grid-template-columns:1fr 1fr}
@@ -1943,7 +1945,7 @@ else {
       b.disabled = dt < today || (+dt === +today && firstHour() > 23);
       b.setAttribute('aria-pressed', String(+dt === +st.date));
       b.setAttribute('aria-label', `${d} ${MONG[m]}, ${TNAME[k]}, ${fmt(PRICE[st.banya][k])} в час`);
-      b.innerHTML = `<b>${d}</b><small><span class="pf">${PRICE[st.banya][k].toLocaleString('ru-RU')}</span><span class="pc">${(PRICE[st.banya][k] / 1000).toLocaleString('ru-RU')}к</span></small>`;
+      b.innerHTML = `<b>${d}</b><small><span class="pf">${PRICE[st.banya][k].toLocaleString('ru-RU')} ₽</span><span class="pc">${PRICE[st.banya][k]}₽</span></small>`;
       b.addEventListener('click', () => { st.date = dt; const mh = minH(k); if (st.hours < mh) st.hours = mh; cal.querySelectorAll('[aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); update(); });
       frag.appendChild(b);
     }
