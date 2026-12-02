@@ -18,7 +18,7 @@
 <link rel="preload" href="fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ruslan-display-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/old-standard-tt-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/chan-winter-poster.webp" as="image">
+<link rel="preload" href="media/chimney-poster.webp" as="image">
 <style>
 /* Layout: fixed full-screen stage. Loader tile -> full-bleed dark hero with a chan built from sparks. 1u = 1px at 1440x900 */
 @font-face{font-family:'Inter';font-weight:100 700;font-display:block;src:url(fonts/inter-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -72,7 +72,7 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--amber);outline-offs
 .vid canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .vmedia{position:absolute;inset:0}
 .vmedia > *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.poster{background:url(media/chan-winter-poster.webp) center/cover no-repeat}
+.poster{background:url(media/chimney-poster.webp) center/cover no-repeat}
 #hv,.poster{animation:push 36s ease-in-out infinite alternate;transform-origin:50% 62%}
 @keyframes push{from{transform:scale(1)}to{transform:scale(1.07)}}
 .vid::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--grow);
@@ -821,7 +821,33 @@ html[data-time="night"] .vid::after{background:linear-gradient(180deg,rgba(6,8,1
 @media (min-aspect-ratio:1/1) and (max-width:1100px){ .hl-grid{grid-template-columns:1fr 1fr} .gift-in{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ .cert{animation:none} }
 
-@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+
+/* ===== intro: door into the steam room ===== */
+#stage{background:var(--stage)}
+.glow,.caption{display:none}
+.door{position:fixed;inset:0;z-index:80;perspective:1700px;pointer-events:none;overflow:hidden}
+.door::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 50%,rgba(255,226,180,.95),rgba(255,170,90,.55) 40%,transparent 75%);opacity:var(--flash,0);pointer-events:none}
+.leaf{position:absolute;top:0;width:50%;height:100%;display:block;will-change:transform;backface-visibility:hidden;box-shadow:0 0 60px rgba(0,0,0,.6)}
+.leaf.l{left:0;transform-origin:0 50%}
+.leaf.r{right:0;transform-origin:100% 50%}
+.gap{position:absolute;left:50%;top:0;bottom:0;width:4px;translate:-50% 0;background:linear-gradient(180deg,rgba(255,200,120,.2),#ffe1a8 30%,#fff2d6 50%,#ffe1a8 70%,rgba(255,200,120,.2));
+  box-shadow:0 0 18px 6px rgba(255,170,80,.65),0 0 90px 30px rgba(255,140,60,.35);animation:gapfl 1.4s ease-in-out infinite alternate;transform:scaleX(var(--gw,1))}
+@keyframes gapfl{0%{opacity:.75}35%{opacity:1}60%{opacity:.82}100%{opacity:.95}}
+.door-steam{position:absolute;left:50%;top:0;bottom:0;width:0}
+.door-steam i{position:absolute;left:-60px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,244,230,.55),rgba(255,240,225,0) 70%);filter:blur(6px);opacity:0;animation:dsteam 4s ease-out infinite}
+.door-steam i:nth-child(1){bottom:30%;animation-delay:0s}.door-steam i:nth-child(2){bottom:55%;animation-delay:.8s}.door-steam i:nth-child(3){bottom:15%;animation-delay:1.6s}.door-steam i:nth-child(4){bottom:70%;animation-delay:2.4s}.door-steam i:nth-child(5){bottom:42%;animation-delay:3.2s}
+@keyframes dsteam{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:.8}100%{opacity:0;transform:translate(var(--dx,30px),-160px) scale(1.8)}}
+.door-steam i:nth-child(even){--dx:-40px}
+.door-txt{position:absolute;left:0;right:0;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;transition:opacity .6s}
+.door-txt b{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(44px,calc(120*var(--u)),150px);line-height:.9;letter-spacing:.04em;color:rgba(28,13,5,.86);
+  text-shadow:0 1px 0 rgba(255,200,140,.28),0 -1px 0 rgba(0,0,0,.5);mix-blend-mode:multiply}
+.door-txt span{font-family:var(--text);font-style:italic;font-size:clamp(15px,calc(20*var(--u)),22px);color:rgba(255,226,186,.82);text-shadow:0 2px 12px rgba(0,0,0,.7)}
+@media (max-aspect-ratio:1/1){
+  .vmedia{left:calc(50% + min(260vw,150vh) * .19 - 10vw)}
+  .door-txt b{font-size:clamp(30px,11.2vw,64px)}
+}
+
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} .door{display:none} }
 </style>
 </head>
 <body>
@@ -844,6 +870,12 @@ html[data-time="night"] .vid::after{background:linear-gradient(180deg,rgba(6,8,1
     <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#atmo">Атмосфера</a><a href="#inside">Загляните внутрь</a><a href="#booking">Бронирование</a><a href="#gift">Сертификат</a><a href="#faq">Вопросы</a>
   </nav>
   <p>Предоплата 30% · Тишина после 23:00</p>
+</div>
+<div class="door" id="door" aria-hidden="true">
+  <canvas class="leaf l" id="leafL"></canvas><canvas class="leaf r" id="leafR"></canvas>
+  <div class="gap"></div>
+  <div class="door-steam"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="door-txt" id="doorTxt"><b>Жар да Пар</b><span>Здесь начинается настоящий пар</span></div>
 </div>
 <div id="stage" class="pre">
   <div class="glow" id="glow" aria-hidden="true"></div>
@@ -1465,12 +1497,13 @@ function measure() {
   let vrect;
   if (portrait) { const vw = Math.min(2.6 * W, 1.5 * H), vh = vw * 1080 / 1920; vrect = { x: W / 2 - vw / 2, y: .44 * H - vh / 2, w: vw, h: vh }; }
   else { const k = Math.max(W / 1920, H / 1080); vrect = { x: (W - 1920 * k) / 2, y: (H - 1080 * k) / 2, w: 1920 * k, h: 1080 * k }; }
-  if (!hv.getAttribute('src')) hv.src = (vrect.w * Math.min(devicePixelRatio || 1, 2) > 1400 && W > 560) ? 'media/chan-winter-1080.mp4' : 'media/chan-winter-720.mp4';
+  if (!hv.getAttribute('src')) hv.src = (vrect.w * Math.min(devicePixelRatio || 1, 2) > 1400 && W > 560) ? 'media/chimney-1080.mp4' : 'media/chimney-720.mp4';
   steam.resize(W, H, portrait, vrect);
 }
 
 function applyIntro(t) {
-  const g = growEase(seg(t, .592, 1.488));
+  t -= DOOR_SHIFT;
+  const g = 1;
   const s = vid.style;
   s.setProperty('--ct', (tile.t * (1 - g)).toFixed(2) + 'px');
   s.setProperty('--cb', (tile.b * (1 - g)).toFixed(2) + 'px');
@@ -1483,7 +1516,7 @@ function applyIntro(t) {
   const c = clamp(g * 1.4), ch = v => Math.round(lerp(v, 255, c));
   document.documentElement.style.setProperty('--navc', `rgb(${ch(26)},${ch(20)},${ch(12)})`);
   const tm = easeInOutCubic(seg(t, .96, 1.488));
-  Object.assign(fg(title), { x: toff.x * (1 - tm), y: toff.y * (1 - tm) });
+  Object.assign(fg(title), { x: 0, y: 30 * (1 - tm), op: tm });
   const cs = easeOutCubic(seg(t, 1.168, 1.488));
   fg(award).x = cardOff.aw * (1 - cs);
   fg(pcard).x = cardOff.pc * (1 - cs);
@@ -1581,6 +1614,79 @@ function montage(t) {
 
 /* ============ loop ============ */
 const TOFF = parseFloat(new URLSearchParams(location.search).get('t')) || 0;
+const DOOR_OPEN = 1.0, DOOR_DUR = 1.7, DOOR_SHIFT = 1.45;
+/* intro door: two plank leaves drawn on canvas, light through the gap, swing open, steam bursts out */
+const DOOR = (() => {
+  const el = $('#door'), L = $('#leafL'), Rr = $('#leafR'), txt = $('#doorTxt');
+  let gone = false, burst = false;
+  let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647, (seed - 1) / 2147483646);
+  function leaf(cv, mirror) {
+    const w = Math.ceil(innerWidth / 2), h = innerHeight, k = Math.min(devicePixelRatio || 1, 1.5);
+    cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+    const g = cv.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0);
+    if (mirror) { g.translate(w, 0); g.scale(-1, 1); }
+    seed = mirror ? 7 : 3;
+    const n = Math.max(3, Math.round(w / 120)), pw = w / n;
+    for (let i = 0; i < n; i++) {
+      const x = i * pw, tone = (rnd() - .5) * 26;
+      const gr = g.createLinearGradient(x, 0, x + pw, 0);
+      gr.addColorStop(0, `rgb(${92 + tone},${58 + tone * .7},${32 + tone * .4})`); gr.addColorStop(.5, `rgb(${108 + tone},${70 + tone * .7},${40 + tone * .4})`); gr.addColorStop(1, `rgb(${84 + tone},${52 + tone * .7},${29 + tone * .4})`);
+      g.fillStyle = gr; g.fillRect(x, 0, pw, h);
+      for (let j = 0; j < pw / 2.6; j++) {
+        const gx = x + rnd() * pw, amp = 1 + rnd() * 3, fr = .004 + rnd() * .01, ph = rnd() * 6.28;
+        g.strokeStyle = rnd() < .55 ? `rgba(40,20,8,${.08 + rnd() * .14})` : `rgba(255,210,160,${.03 + rnd() * .06})`; g.lineWidth = .6 + rnd() * 1.2;
+        g.beginPath(); for (let y = 0; y <= h; y += 12) { const xx = gx + Math.sin(y * fr + ph) * amp; y ? g.lineTo(xx, y) : g.moveTo(xx, y); } g.stroke();
+      }
+      if (rnd() < .7) { const kx = x + pw * (.3 + rnd() * .4), ky = h * (.25 + rnd() * .55); for (let r = 9; r > 1; r -= 2) { g.strokeStyle = `rgba(45,22,8,${.18 + (9 - r) * .03})`; g.lineWidth = 1.2; g.beginPath(); g.ellipse(kx, ky, r * .7, r * 1.6, 0, 0, 7); g.stroke(); } }
+      g.fillStyle = 'rgba(18,9,3,.85)'; g.fillRect(x, 0, 2.5, h); g.fillStyle = 'rgba(255,200,150,.12)'; g.fillRect(x + 2.5, 0, 1, h);
+    }
+    const board = (y, bh) => {
+      const gr = g.createLinearGradient(0, y, 0, y + bh); gr.addColorStop(0, '#8a5a31'); gr.addColorStop(.5, '#74482a'); gr.addColorStop(1, '#5b381f');
+      g.fillStyle = gr; g.fillRect(0, y, w, bh);
+      const sh = g.createLinearGradient(0, y + bh, 0, y + bh + 18); sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.fillRect(0, y + bh, w, 18);
+      g.fillStyle = 'rgba(255,220,170,.18)'; g.fillRect(0, y, w, 1.5);
+      for (let i = 0; i < n; i++) for (const yy of [y + bh * .3, y + bh * .7]) { const nx = i * pw + pw / 2; g.fillStyle = '#1b1410'; g.beginPath(); g.arc(nx, yy, 3.2, 0, 7); g.fill(); g.fillStyle = 'rgba(255,230,200,.35)'; g.beginPath(); g.arc(nx - 1, yy - 1, 1.1, 0, 7); g.fill(); }
+    };
+    const bh = Math.max(34, h * .075), y1 = h * .16, y2 = h * .78;
+    g.save(); g.beginPath(); g.moveTo(0, y2); g.lineTo(0, y2 - bh * 1.15); g.lineTo(w, y1 + bh); g.lineTo(w, y1 + bh * 2.15); g.closePath(); g.clip();
+    const dg = g.createLinearGradient(0, y2, w, y1); dg.addColorStop(0, '#6d4426'); dg.addColorStop(1, '#7e5130'); g.fillStyle = dg; g.fillRect(0, 0, w, h); g.restore();
+    g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, y2); g.lineTo(w, y1 + bh * 2.15); g.stroke();
+    board(y1, bh); board(y2, bh);
+    // light leaking from the steam room through the gap (gap is at x = w)
+    g.globalCompositeOperation = 'lighter';
+    let lg = g.createLinearGradient(w, 0, w * .45, 0); lg.addColorStop(0, 'rgba(255,150,60,.42)'); lg.addColorStop(.25, 'rgba(255,120,40,.12)'); lg.addColorStop(1, 'rgba(255,120,40,0)');
+    g.fillStyle = lg; g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'source-over';
+    let vg = g.createLinearGradient(0, 0, 0, h); vg.addColorStop(0, 'rgba(0,0,0,.55)'); vg.addColorStop(.35, 'rgba(0,0,0,.08)'); vg.addColorStop(.7, 'rgba(0,0,0,.12)'); vg.addColorStop(1, 'rgba(0,0,0,.7)');
+    g.fillStyle = vg; g.fillRect(0, 0, w, h);
+    lg = g.createLinearGradient(0, 0, w * .5, 0); lg.addColorStop(0, 'rgba(0,0,0,.6)'); lg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = lg; g.fillRect(0, 0, w, h);
+    // forged handle near the gap
+    const hx = w - Math.max(34, w * .07), hy = h * .66, hk = Math.min(1, w / 420);
+    g.fillStyle = '#17110d'; g.fillRect(hx - 9 * hk, hy - 46 * hk, 18 * hk, 92 * hk);
+    g.fillStyle = 'rgba(255,190,120,.25)'; g.fillRect(hx + 7 * hk, hy - 46 * hk, 2 * hk, 92 * hk);
+    for (const yy of [hy - 36 * hk, hy + 36 * hk]) { g.fillStyle = '#3a2d23'; g.beginPath(); g.arc(hx, yy, 4 * hk, 0, 7); g.fill(); }
+    g.strokeStyle = '#2a211b'; g.lineWidth = 7 * hk; g.beginPath(); g.moveTo(hx, hy - 24 * hk); g.bezierCurveTo(hx - 34 * hk, hy - 20 * hk, hx - 34 * hk, hy + 20 * hk, hx, hy + 24 * hk); g.stroke();
+    g.strokeStyle = 'rgba(255,190,120,.45)'; g.lineWidth = 1.5 * hk; g.beginPath(); g.moveTo(hx - 2 * hk, hy - 20 * hk); g.bezierCurveTo(hx - 30 * hk, hy - 17 * hk, hx - 30 * hk, hy + 17 * hk, hx - 2 * hk, hy + 20 * hk); g.stroke();
+    // inner edge bevel
+    g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(w - 3, 0, 3, h);
+  }
+  function draw() { if (gone) return; leaf(L, false); leaf(Rr, true); }
+  function frame(t) {
+    if (gone) return;
+    if (RM) { el.style.display = 'none'; gone = true; return; }
+    const p = easeInOutCubic(seg(t, DOOR_OPEN, DOOR_OPEN + DOOR_DUR));
+    const a = p * 112;
+    L.style.transform = `rotateY(${(-a).toFixed(2)}deg)`; Rr.style.transform = `rotateY(${a.toFixed(2)}deg)`;
+    txt.style.opacity = (1 - seg(t, DOOR_OPEN - .35, DOOR_OPEN + .1)).toFixed(3);
+    el.style.setProperty('--gw', (1 + p * 80).toFixed(2));
+    el.style.setProperty('--flash', (Math.sin(Math.PI * clamp(p * 1.6)) * .85 * (1 - p * .6)).toFixed(3));
+    const gp = el.querySelector('.gap'); if (p > 0) gp.style.animation = 'none'; gp.style.opacity = (1 - p).toFixed(3);
+    if (!burst && t > DOOR_OPEN + .12) { burst = true; if (window.__doorPuff) window.__doorPuff(); }
+    if (t > DOOR_OPEN + DOOR_DUR + .1) { el.style.display = 'none'; gone = true; }
+  }
+  draw(); addEventListener('resize', draw);
+  return { frame };
+})();
 const SCROLL0 = parseFloat(new URLSearchParams(location.search).get('scroll')) || 0; // preview-only fake scroll for screenshots
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 scrollTo(0, 0);
@@ -1602,7 +1708,7 @@ function loop(now) {
   const ti = RM ? 99 : t;
   if (lenis) lenis.raf(now);
   const s = SCROLL0 ? H * SCROLL0 * smooth(1.7, 2.6, ti) : (lenis ? lenis.scroll : (window.scrollY || 0));
-  if (!introDone) { applyIntro(ti); if (ti > 1.65) { introDone = true; if (lenis) lenis.start(); } }
+  if (!introDone) { applyIntro(ti); DOOR.frame(ti); if (ti > 1.65 + DOOR_SHIFT) { introDone = true; if (lenis) lenis.start(); } }
   applyFG(s);
   applyPanel(s, dt);
   applyReveal();
@@ -1877,7 +1983,7 @@ const PUFF = (() => {
     if (!P.length) return;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'lighter';
     for (let i = P.length - 1; i >= 0; i--) {
-      const p = P[i]; p.age += dt; const q = p.age / p.life;
+      const p = P[i]; p.age += dt; if (p.age < 0) continue; const q = p.age / p.life;
       if (q >= 1) { P.splice(i, 1); continue; }
       p.vx *= Math.pow(.35, dt); p.vy = p.vy * Math.pow(.45, dt) - 18 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
       const sz = (p.s0 + (p.s1 - p.s0) * (1 - Math.pow(1 - q, 2))) * dpr;
@@ -1887,6 +1993,13 @@ const PUFF = (() => {
     g.globalAlpha = 1;
     if (!P.length) g.clearRect(0, 0, c.width, c.height);
   }
+  window.__doorPuff = () => {
+    const cx = innerWidth / 2, h = innerHeight;
+    for (let i = 0; i < 46; i++) {
+      const y = h * (.1 + Math.random() * .85), dir = Math.random() < .5 ? -1 : 1;
+      P.push({ x: cx + (Math.random() - .5) * 40, y, vx: dir * (60 + Math.random() * 260), vy: -(20 + Math.random() * 90), s0: 80 + Math.random() * 120, s1: 380 + Math.random() * 420, life: 2.2 + Math.random() * 1.6, age: -Math.random() * .35, al: .2 + Math.random() * .16 });
+    }
+  };
   return { frame, showHint };
 })();
 
