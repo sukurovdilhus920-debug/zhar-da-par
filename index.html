@@ -849,6 +849,75 @@ html[data-time="night"] .vmedia::after{content:"";position:absolute;inset:0;back
 .puff-hint{bottom:auto;top:calc(72*var(--u) + 14px)}
 .award{background:rgba(16,12,9,.58)}
 .hdisc,.tlive,.explore{text-shadow:0 1px 10px rgba(0,0,0,.65)}
+
+/* ===== comparison, picker, weather ===== */
+.cmp,.quiz{color:var(--cream);border-top:1px solid rgba(243,231,213,.1);padding-block:calc(110*var(--u)) calc(120*var(--u));padding-left:max(16px,calc(48*var(--u)),env(safe-area-inset-left,0px));padding-right:max(16px,calc(48*var(--u)),env(safe-area-inset-right,0px));transform:translateZ(0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cmp-box,.qz{background:var(--gl-bg);border:1px solid var(--gl-bd);border-radius:calc(22*var(--u));text-shadow:var(--gl-ts)}
+.cmp-box{max-width:calc(1040*var(--u));padding:calc(10*var(--u)) calc(26*var(--u)) calc(22*var(--u))}
+.cmp table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cmp th,.cmp td{padding:calc(15*var(--u)) 8px;border-bottom:1px solid rgba(243,231,213,.12);text-align:center;vertical-align:middle}
+.cmp thead th:first-child,.cmp tbody th{width:36%;text-align:left}
+.cmp thead b{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:max(14px,calc(24*var(--u)));line-height:1.1;display:block}
+.cmp tbody th{font-family:var(--text);font-weight:400;font-size:max(13px,calc(17*var(--u)));line-height:1.35}
+.cmp th small{display:block;font:400 max(11px,calc(11.5*var(--u))) var(--sans);color:rgba(243,231,213,.55);margin-top:3px}
+.cmp td{font-family:var(--acc);font-weight:700;font-size:max(14px,calc(20*var(--u)));font-variant-numeric:lining-nums tabular-nums}
+.cmp tfoot td{border:0;padding-top:calc(20*var(--u))}
+.cmp .sc-btn{justify-content:center;text-shadow:none;max-width:100%}
+.yes{display:inline-block;width:9px;height:16px;border:solid var(--amber);border-width:0 2.5px 2.5px 0;rotate:45deg}
+
+.qz{max-width:calc(820*var(--u));overflow:hidden;position:relative}
+.qz-bar{height:3px;background:rgba(243,231,213,.1)}
+.qz-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#c4561f);transform-origin:left;transform:scaleX(.25);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.qz-step{padding:calc(36*var(--u)) calc(40*var(--u)) calc(40*var(--u));animation:qzIn .55s cubic-bezier(.16,1,.3,1) both;min-height:calc(300*var(--u))}
+@keyframes qzIn{from{opacity:0;transform:translate3d(40px,0,0)}to{opacity:1;transform:none}}
+.qz-n{margin:0;font:600 max(11px,calc(11.5*var(--u))) var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.qz h3{margin:calc(14*var(--u)) 0 calc(26*var(--u));font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:calc(38*var(--u));line-height:1.02}
+.qz-count{display:flex;align-items:center;gap:calc(26*var(--u))}
+.qz-count button{width:56px;height:56px;border-radius:50%;border:1px solid rgba(243,231,213,.35);background:transparent;color:inherit;font-size:26px;cursor:pointer}
+.qz-count button:disabled{opacity:.3}
+.qz-count output{font-family:var(--disp);font-size:calc(96*var(--u));line-height:1;min-width:1.6em;text-align:center}
+.qz-quick{display:flex;gap:10px;margin:calc(20*var(--u)) 0}
+.qz-quick button{min-width:48px;min-height:40px;border-radius:999px;border:1px solid rgba(243,231,213,.25);background:transparent;color:inherit;font:600 14px var(--sans);cursor:pointer}
+.qz-quick button:hover,.qz-count button:hover{border-color:var(--amber)}
+.qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:calc(16*var(--u))}
+.qz-opts button{min-height:64px;padding:14px 16px;border-radius:14px;border:1px solid rgba(243,231,213,.28);background:rgba(243,231,213,.05);color:inherit;font-family:var(--acc);font-weight:700;font-size:max(15px,calc(19*var(--u)));text-align:left;cursor:pointer;transition:border-color .3s,background .3s,transform .3s}
+.qz-opts button:hover{border-color:var(--amber);background:rgba(227,160,74,.14);transform:translateY(-2px)}
+.qz-opts small{display:block;margin-top:4px;font:400 12px var(--sans);color:rgba(243,231,213,.65)}
+.qz-why{margin:calc(-10*var(--u)) 0 calc(24*var(--u));font-family:var(--text);font-style:italic;font-size:max(15px,calc(18*var(--u)));line-height:1.55;color:rgba(243,231,213,.85);max-width:34em}
+.qz-prices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qz-prices div{padding:calc(16*var(--u)) calc(18*var(--u));border:1px solid rgba(227,160,74,.4);border-radius:14px}
+.qz-prices small{display:block;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,231,213,.65)}
+.qz-prices b{display:block;margin-top:6px;font-family:var(--acc);font-weight:700;font-size:max(24px,calc(38*var(--u)));font-variant-numeric:lining-nums}
+.qz-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:calc(22*var(--u))}
+.qz .sc-btn{text-shadow:none}
+.qz .sc-btn.big{margin:0}
+
+.wx{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 14px;border:1px solid rgba(243,231,213,.2);border-radius:14px}
+.wx[hidden]{display:none}
+.wx-t{font-family:var(--acc);font-weight:700;font-size:26px;line-height:1.1;white-space:nowrap;color:var(--amber);font-variant-numeric:lining-nums}
+.wx p{margin:0;font:400 13px/1.45 var(--sans)}
+.wx small{display:block;margin-top:5px;font-size:11px;color:rgba(243,231,213,.5)}
+.wx small a{text-decoration:underline}
+.wx button{margin-top:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--amber);background:transparent;color:var(--amber);font:600 11.5px var(--sans);letter-spacing:.08em;cursor:pointer;text-shadow:none}
+
+@media (max-aspect-ratio:1/1){
+  .cmp,.quiz{padding-block:calc(76*var(--u)) calc(84*var(--u));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .cmp-box{padding:4px 10px 14px}
+  .cmp th,.cmp td{padding:12px 4px}
+  .cmp thead th:first-child,.cmp tbody th{width:40%}
+  .cmp thead b{font-size:13px}
+  .cmp .sc-btn{padding:10px 8px;letter-spacing:.06em;font-size:11px}
+  .qz-step{padding:24px 18px 26px}
+  .qz h3{font-size:calc(27*var(--u))}
+  .qz-count output{font-size:calc(72*var(--u))}
+  .qz-opts{grid-template-columns:1fr}
+}
+
+/* live steam that rises while the page is scrolled (compositor-only animation) */
+.vapor{position:fixed;inset:0;z-index:54;pointer-events:none;overflow:hidden;contain:strict}
+.vapor canvas{position:absolute;left:0;top:0;width:var(--vs,420px);height:var(--vs,420px);opacity:0;visibility:hidden}
+html.touch .vapor{--vs:250px}
 html.js [data-rv]{opacity:0;transform:translate3d(var(--rvdx,0px),56px,0) rotate(var(--rvr,0deg));
   transition:opacity .8s cubic-bezier(.16,1,.3,1) var(--rvd,0ms),transform 1s cubic-bezier(.16,1,.3,1) var(--rvd,0ms),border-color .4s,box-shadow .4s}
 html.js [data-rv].in{opacity:1;transform:none}
@@ -925,7 +994,7 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
   </header>
 <div class="mnu" id="mnu" aria-hidden="true">
   <nav aria-label="Меню">
-    <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#atmo">Атмосфера</a><a href="#inside">Загляните внутрь</a><a href="#booking">Бронирование</a><a href="#gift">Сертификат</a><a href="#faq">Вопросы</a>
+    <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Атмосфера</a><a href="#inside">Загляните внутрь</a><a href="#booking">Бронирование</a><a href="#gift">Сертификат</a><a href="#faq">Вопросы</a>
   </nav>
   <p>Предоплата 30% · Тишина после 23:00</p>
 </div>
@@ -1004,6 +1073,7 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
 </div>
 
 <div class="flies" id="flies" aria-hidden="true"></div>
+<div class="vapor" id="vapor" aria-hidden="true"></div>
 <canvas class="puff" id="puff" aria-hidden="true"></canvas>
 <p class="puff-hint" id="puffHint" aria-hidden="true">Кликните в любом месте — поддайте пару</p>
 <div class="forest" id="forest" aria-hidden="true"><div class="forest-in" id="forestIn"><div class="fp"></div><video id="fogv" muted playsinline loop preload="none"></video></div></div>
@@ -1090,6 +1160,70 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
             <div><h5>Баня на 12 человек</h5><ul class="rates"><li><span>Будни</span><i class="dots" aria-hidden="true"></i><b>1 250 ₽</b></li><li><span>Выходные</span><i class="dots" aria-hidden="true"></i><b>1 450 ₽</b></li><li><span>Праздники</span><i class="dots" aria-hidden="true"></i><b>1 550 ₽</b></li></ul></div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+  <section class="cmp" id="compare" aria-labelledby="cmp-title">
+    <div class="sec-in">
+      <header class="sec-head" data-rv>
+        <p class="eyebrow">СРАВНЕНИЕ</p>
+        <h2 id="cmp-title">Какая баня ваша</h2>
+      </header>
+      <div class="cmp-box" data-rv>
+        <table>
+          <thead><tr><th scope="col"><span class="sr">Параметр</span></th><th scope="col"><b>Баня на 8</b></th><th scope="col"><b>Большая на 12</b></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Гостей</th><td>до 8</td><td>до 12</td></tr>
+            <tr><th scope="row">Будни, за час</th><td>1 200 ₽</td><td>1 400 ₽</td></tr>
+            <tr><th scope="row">Выходные, за час</th><td>1 400 ₽</td><td>1 600 ₽</td></tr>
+            <tr><th scope="row">Праздники, за час</th><td>1 500 ₽</td><td>1 700 ₽</td></tr>
+            <tr><th scope="row">4 часа в будни<small>со скидкой 100 ₽ в час</small></th><td>4 400 ₽</td><td>5 200 ₽</td></tr>
+            <tr><th scope="row">4 часа в выходные<small>со скидкой 100 ₽ в час</small></th><td>5 200 ₽</td><td>6 000 ₽</td></tr>
+            <tr><th scope="row">С гостя за 4 часа<small>будни, полная компания</small></th><td>550 ₽</td><td>≈ 433 ₽</td></tr>
+            <tr><th scope="row">Свой двор и мангал</th><td><i class="yes" role="img" aria-label="есть"></i></td><td><i class="yes" role="img" aria-label="есть"></i></td></tr>
+            <tr><th scope="row">Чан за всё посещение</th><td>+ 2 500 ₽</td><td>+ 2 500 ₽</td></tr>
+            <tr><th scope="row">Минимум аренды<small>будни / выходные и праздники</small></th><td>2 / 3 часа</td><td>2 / 3 часа</td></tr>
+            <tr><th scope="row">Гость сверх нормы</th><td>+100 ₽ в час</td><td>+100 ₽ в час</td></tr>
+          </tbody>
+          <tfoot><tr><td></td><td><a class="sc-btn" href="#booking" data-preset='{"banya":8,"guests":8}'>ВЫБРАТЬ</a></td><td><a class="sc-btn" href="#booking" data-preset='{"banya":12,"guests":12}'>ВЫБРАТЬ</a></td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <div class="sec-in">
+      <header class="sec-head" data-rv>
+        <p class="eyebrow">ПОДБОР ВЕЧЕРА</p>
+        <h2 id="quiz-title">Три вопроса — и готово</h2>
+      </header>
+      <div class="qz" id="qz" data-rv>
+        <div class="qz-bar" aria-hidden="true"><span id="qzBar"></span></div>
+        <div class="qz-step" data-step="1">
+          <p class="qz-n">Вопрос 1 из 3</p>
+          <h3>Сколько будет гостей?</h3>
+          <div class="qz-count" role="group" aria-label="Количество гостей"><button type="button" id="qzMinus" aria-label="Меньше">−</button><output id="qzGuests">6</output><button type="button" id="qzPlus" aria-label="Больше">+</button></div>
+          <div class="qz-quick"><button type="button" data-g="4">4</button><button type="button" data-g="8">8</button><button type="button" data-g="12">12</button><button type="button" data-g="15">15</button></div>
+          <button type="button" class="sc-btn big" id="qzNext">ДАЛЬШЕ</button>
+        </div>
+        <div class="qz-step" data-step="2" hidden>
+          <p class="qz-n">Вопрос 2 из 3</p>
+          <h3>Какой повод?</h3>
+          <div class="qz-opts"><button type="button" data-o="bday">День рождения</button><button type="button" data-o="friends">Компания друзей</button><button type="button" data-o="family">Семейный вечер</button><button type="button" data-o="team">Корпоратив</button></div>
+          <button type="button" class="link qz-back">Назад</button>
+        </div>
+        <div class="qz-step" data-step="3" hidden>
+          <p class="qz-n">Вопрос 3 из 3</p>
+          <h3>Добавить горячий чан?</h3>
+          <div class="qz-opts two"><button type="button" data-c="1">Да, с чаном<small>2 500 ₽ за всё посещение</small></button><button type="button" data-c="0">Только баня<small>чан можно добавить позже</small></button></div>
+          <button type="button" class="link qz-back">Назад</button>
+        </div>
+        <div class="qz-step qz-res" data-step="4" hidden aria-live="polite">
+          <p class="qz-n">Ваш вечер</p>
+          <h3 id="qzTitle">Баня на 8 человек</h3>
+          <p class="qz-why" id="qzWhy"></p>
+          <div class="qz-prices"><div><small>4 часа в будни</small><b id="qzWd">0 ₽</b></div><div><small>4 часа в выходные</small><b id="qzWe">0 ₽</b></div></div>
+          <div class="qz-act"><a class="sc-btn big" id="qzGo" href="#booking">ВЫБРАТЬ ДАТУ</a><button type="button" class="link" id="qzAgain">Пройти заново</button></div>
+        </div>
       </div>
     </div>
   </section>
@@ -1283,6 +1417,7 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
           <p class="eyebrow dark">ВАША БРОНЬ</p>
           <h3 id="sumTitle">Баня на 8 человек</h3>
           <p class="sum-when" id="sumWhen"></p>
+          <div class="wx" id="wx" hidden aria-live="polite"></div>
           <ul class="sum-lines" id="sumLines"></ul>
           <div class="sum-total"><span>Итого</span><b id="sumTotal">0 ₽</b></div>
           <div class="sum-pre"><span>Предоплата 30%</span><b id="sumPre">0 ₽</b></div>
@@ -1418,7 +1553,7 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
         <a class="sc-btn big" href="#booking">ЗАБРОНИРОВАТЬ БАНЮ <svg width="16" height="9" viewBox="0 0 16 9" aria-hidden="true"><path d="M0 4.5h15M11 1l4 3.5L11 8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
       </div>
       <nav class="foot-nav" aria-label="Разделы">
-        <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#atmo">Атмосфера</a><a href="#inside">Загляните внутрь</a><a href="#booking">Бронирование</a><a href="#gift">Сертификат</a><a href="#faq">Вопросы</a><a href="#rules">Правила</a>
+        <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Атмосфера</a><a href="#inside">Загляните внутрь</a><a href="#booking">Бронирование</a><a href="#gift">Сертификат</a><a href="#faq">Вопросы</a><a href="#rules">Правила</a>
       </nav>
       <div class="foot-word" aria-hidden="true"><span data-rv data-rvd="0.00">Ж</span><span data-rv data-rvd="0.35">а</span><span data-rv data-rvd="0.70">р</span><span data-rv data-rvd="1.05">&nbsp;</span><span data-rv data-rvd="1.40">д</span><span data-rv data-rvd="1.75">а</span><span data-rv data-rvd="2.10">&nbsp;</span><span data-rv data-rvd="2.45">П</span><span data-rv data-rvd="2.80">а</span><span data-rv data-rvd="3.15">р</span></div>
       <div class="foot-base"><span>© 2026 «Жар да Пар» · банный комплекс</span><span>Предоплата 30% · Тишина после 23:00</span></div>
@@ -1673,6 +1808,8 @@ function loop(now) {
     }
   }
   if (Math.abs(s - prevS) > .5) lastMove = now;
+  /* on phones the first two screens already carry video smoke and heavy motion: add steam below them */
+  if (introDone && prevS >= 0 && Math.abs(s - prevS) > .5 && Math.abs(s - prevS) < innerHeight && (!TOUCH || s > GEO.after - innerHeight * .3)) VAPOR.scroll(s - prevS, now);
   media(s, now);
   const moved = intro || geoDirty || Math.abs(s - prevS) > .04;
   if (moved) { if (s < 1.3 * H || prevS < 1.3 * H) applyFG(s); applyReveal(s); }
@@ -1701,6 +1838,73 @@ else {
   setTimeout(() => { stage.classList.add('seen'); start(); }, 1800);
 }
 
+/* ============ weather on the chosen day (MET Norway, free for any site, attribution required) ============ */
+(function weather() {
+  /* where the bathhouse stands: change these four values for the real address */
+  const PLACE = { city: 'Москвы', lat: 55.7558, lon: 37.6173, tz: 3 };
+  const box = $('#wx');
+  const DAY = ['В воскресенье', 'В понедельник', 'Во вторник', 'В среду', 'В четверг', 'В пятницу', 'В субботу'];
+  const URL_ = `https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${PLACE.lat}&lon=${PLACE.lon}`;
+  let data = null, want = null, asked = false;
+  async function load() {
+    if (asked) return; asked = true;
+    try {
+      const c = JSON.parse(sessionStorage.getItem('zdp-wx') || 'null');
+      if (c && Date.now() - c.at < 36e5) { data = c.d; return render(); }
+    } catch (e) {}
+    try {
+      const r = await fetch(URL_); if (!r.ok) return;
+      const j = await r.json();
+      data = j.properties.timeseries.map(x => {
+        const n = x.data.next_1_hours || x.data.next_6_hours || x.data.next_12_hours;
+        return [Date.parse(x.time), x.data.instant.details.air_temperature, n && n.summary ? n.summary.symbol_code : ''];
+      });
+      try { sessionStorage.setItem('zdp-wx', JSON.stringify({ at: Date.now(), d: data })); } catch (e) {}
+      render();
+    } catch (e) { data = null; }
+  }
+  function sky(c) {
+    if (/thunder/.test(c)) return 'гроза';
+    if (/sleet/.test(c)) return 'мокрый снег';
+    if (/snow/.test(c)) return 'снег';
+    if (/rain/.test(c)) return 'дождь';
+    if (/fog/.test(c)) return 'туман';
+    if (/partlycloudy/.test(c)) return 'переменная облачность';
+    if (/cloudy/.test(c)) return 'пасмурно';
+    if (/clearsky|fair/.test(c)) return 'ясно';
+    return '';
+  }
+  function advice(t, w) {
+    if (w === 'снег') return 'Снег и горячий чан — лучшее сочетание.';
+    if (/дождь|гроза/.test(w)) return 'Возможен дождь — парная и тёплая вода согреют.';
+    if (t <= -15) return 'Крепкий мороз: возьмите тёплые вещи для двора.';
+    if (t <= 0) return 'Самое время для чана.';
+    if (t <= 12) return 'Прохладно — горячий чан согреет.';
+    if (t <= 22) return 'Приятная погода для вечера у мангала.';
+    return 'Жарко — в чан можно набрать холодную воду.';
+  }
+  function render() {
+    if (!want || !data || !data.length) return;
+    const [d, hour] = want;
+    const at = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), hour - PLACE.tz);
+    const now = new Date(), diff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    const day = diff === 0 ? 'Сегодня' : diff === 1 ? 'Завтра' : DAY[d.getDay()];
+    let best = null;
+    for (const p of data) if (!best || Math.abs(p[0] - at) < Math.abs(best[0] - at)) best = p;
+    const credit = `<small>Прогноз для ${PLACE.city} · <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a></small>`;
+    if (at < data[0][0] - 36e5) { box.hidden = true; return; }
+    if (Math.abs(best[0] - at) > 4 * 36e5) { box.innerHTML = `<p>Прогноз погоды появится примерно за 9 дней до визита.${credit}</p>`; box.hidden = false; return; }
+    const t = Math.round(best[1]), w = sky(best[2]), sign = t > 0 ? '+' : t < 0 ? '−' : '';
+    const chan = $('#bk-chan'), offer = t <= 12 && chan && !chan.checked ? '<br><button type="button" id="wxChan">ДОБАВИТЬ ЧАН</button>' : '';
+    box.innerHTML = `<span class="wx-t">${sign}${Math.abs(t)}°</span><p>${day} в ${String(hour).padStart(2, '0')}:00${w ? ', ' + w : ''}. ${advice(t, w)}${offer}${credit}</p>`;
+    box.hidden = false;
+    const b = $('#wxChan'); if (b) b.addEventListener('click', () => { chan.checked = true; chan.dispatchEvent(new Event('change')); });
+  }
+  window.__wx = (d, hour) => { want = [d, hour]; render(); };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '900px' }); io.observe($('#booking')); }
+  else load();
+})();
+
 /* ============ booking calculator ============ */
 (function booking() {
   const TG = { token: '', chatId: '' }; // fill to receive requests in Telegram (on your own hosting)
@@ -1722,6 +1926,9 @@ else {
   const startSel = $$('bk-start'), hoursOut = $$('bk-hours'), guestsOut = $$('bk-guests');
   for (let h = 9; h <= 23; h++) { const o = document.createElement('option'); o.value = h; o.textContent = pad(h) + ':00'; startSel.appendChild(o); }
   startSel.value = st.start;
+  /* never offer an hour that has already passed today */
+  const firstHour = () => Math.max(9, new Date().getHours() + 1);
+  if (firstHour() > st.start) { st.date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1); st.view = new Date(st.date.getFullYear(), st.date.getMonth(), 1); st.hours = minH(kind(st.date)); }
 
   function renderCal() {
     const y = st.view.getFullYear(), m = st.view.getMonth();
@@ -1733,7 +1940,7 @@ else {
       const dt = new Date(y, m, d), k = kind(dt), b = document.createElement('button');
       b.type = 'button'; b.className = 'cal-d ' + k + (+dt === +today ? ' today' : '');
       b.style.setProperty('--i', lead + d);
-      b.disabled = dt < today;
+      b.disabled = dt < today || (+dt === +today && firstHour() > 23);
       b.setAttribute('aria-pressed', String(+dt === +st.date));
       b.setAttribute('aria-label', `${d} ${MONG[m]}, ${TNAME[k]}, ${fmt(PRICE[st.banya][k])} в час`);
       b.innerHTML = `<b>${d}</b><small><span class="pf">${PRICE[st.banya][k].toLocaleString('ru-RU')}</span><span class="pc">${(PRICE[st.banya][k] / 1000).toLocaleString('ru-RU')}к</span></small>`;
@@ -1748,7 +1955,7 @@ else {
   prev.addEventListener('click', () => { st.view = new Date(st.view.getFullYear(), st.view.getMonth() - 1, 1); renderCal(); });
   next.addEventListener('click', () => { st.view = new Date(st.view.getFullYear(), st.view.getMonth() + 1, 1); renderCal(); });
   document.querySelectorAll('input[name="banya"]').forEach(r => r.addEventListener('change', () => { st.banya = +r.value; renderCal(); update(); }));
-  startSel.addEventListener('change', () => { st.start = +startSel.value; update(); });
+  startSel.addEventListener('change', () => { st.want = st.start = +startSel.value; update(); });
   $$('hMinus').addEventListener('click', () => { st.hours = Math.max(minH(kind(st.date)), st.hours - 1); update(); });
   $$('hPlus').addEventListener('click', () => { st.hours = Math.min(12, st.hours + 1); update(); });
   $$('gMinus').addEventListener('click', () => { st.guests = Math.max(1, st.guests - 1); update(); });
@@ -1784,6 +1991,9 @@ else {
   }
   function update() {
     const mh = minH(kind(st.date)); if (st.hours < mh) st.hours = mh;
+    const from = +st.date === +today ? firstHour() : 9;
+    for (const o of startSel.options) o.disabled = +o.value < from;
+    st.start = Math.min(23, Math.max(st.want || 18, from)); startSel.value = st.start;
     const c = calc();
     hoursOut.textContent = st.hours; guestsOut.textContent = st.guests;
     $$('hMinus').disabled = st.hours <= mh; $$('hPlus').disabled = st.hours >= 12;
@@ -1792,6 +2002,7 @@ else {
     $$('guestHint').textContent = c.extraG ? `${c.extraG} сверх нормы · +100 ₽/ч за каждого` : `вместимость ${CAP[st.banya]} гостей`;
     $$('sumTitle').textContent = st.banya === 8 ? 'Баня на 8 человек' : 'Большая баня на 12 человек';
     $$('sumWhen').textContent = when();
+    if (window.__wx) window.__wx(st.date, st.start);
     const L = [];
     L.push(`<li><span>${TNAME[c.k]}: ${fmt(c.rate)} × ${st.hours} ч</span><b>${fmt(c.base)}</b></li>`);
     if (c.disc) {
@@ -1860,6 +2071,89 @@ else {
     try { const r = await fetch(`https://api.telegram.org/bot${TG.token}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: TG.chatId, text }) }); return r.ok; } catch (x) { return false; }
   };
   renderCal(); update();
+})();
+
+/* ============ picker: three questions ============ */
+(function picker() {
+  const steps = [...document.querySelectorAll('.qz-step')], bar = $('#qzBar'), out = $('#qzGuests');
+  const a = { guests: 6, occ: 'friends', chan: false };
+  const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+  const show = n => { steps.forEach(x => x.hidden = +x.dataset.step !== n); bar.style.transform = `scaleX(${n / 4})`; };
+  const count = v => { a.guests = clamp(v, 1, 30); out.textContent = a.guests; $('#qzMinus').disabled = a.guests <= 1; $('#qzPlus').disabled = a.guests >= 30; };
+  $('#qzMinus').addEventListener('click', () => count(a.guests - 1));
+  $('#qzPlus').addEventListener('click', () => count(a.guests + 1));
+  document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => count(+b.dataset.g)));
+  $('#qzNext').addEventListener('click', () => show(2));
+  document.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => { a.occ = b.dataset.o; show(3); }));
+  document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { a.chan = b.dataset.c === '1'; result(); show(4); }));
+  document.querySelectorAll('.qz-back').forEach(b => b.addEventListener('click', () => show(+b.closest('.qz-step').dataset.step - 1)));
+  $('#qzAgain').addEventListener('click', () => show(1));
+  function result() {
+    const banya = a.guests <= 8 ? 8 : 12, extra = Math.max(0, a.guests - banya), bday = a.occ === 'bday', disc = bday ? 150 : 100;
+    const total = rate => (rate - disc + extra * 100) * 4 + (a.chan ? 2500 : 0);
+    $('#qzTitle').textContent = banya === 8 ? 'Баня на 8 человек' : 'Большая баня на 12';
+    const why = [];
+    why.push({ bday: 'Для дня рождения', friends: 'Для компании друзей', family: 'Для семейного вечера', team: 'Для корпоратива' }[a.occ] + ` на ${a.guests} гостей: свой двор и мангал${a.chan ? ', горячий чан' : ''}.`);
+    why.push(bday ? 'Скидка имениннику 150 ₽ в час уже в цене.' : 'Скидка 100 ₽ в час за 4 часа уже в цене.');
+    if (extra) why.push(`Гостей сверх нормы: ${extra}, доплата 100 ₽ в час за каждого учтена.`);
+    $('#qzWhy').textContent = why.join(' ');
+    $('#qzWd').textContent = fmt(total(banya === 8 ? 1200 : 1400));
+    $('#qzWe').textContent = fmt(total(banya === 8 ? 1400 : 1600));
+    a.preset = { banya, guests: a.guests, chan: a.chan, bday, hours: 4 };
+  }
+  $('#qzGo').addEventListener('click', () => { if (window.__zdpPreset && a.preset) window.__zdpPreset(a.preset); });
+  count(a.guests);
+})();
+
+/* ============ live steam while scrolling ============ */
+const VAPOR = (() => {
+  if (RM || !Element.prototype.animate) return { scroll() {} };
+  const box = $('#vapor'), N = TOUCH ? 4 : 12, pool = [];
+  function cloud() {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    /* many small stretched wisps curling around a spine give a smoke-like shape */
+    const ph = Math.random() * 6.29;
+    for (let i = 0; i < 150; i++) {
+      const q = Math.random(), x = 128 + Math.sin(q * 7 + ph) * 34 * (1 - q * .3) + (Math.random() - .5) * 80 * (.4 + q), y = 214 - q * 172 + (Math.random() - .5) * 26;
+      const r = 7 + Math.random() * 20 * (.5 + q), al = (.035 + Math.random() * .075) * (1 - Math.abs(q - .5));
+      g.save(); g.translate(x, y); g.rotate(Math.cos(q * 7 + ph) * .8 + (Math.random() - .5)); g.scale(.55 + Math.random() * .35, 1.25 + Math.random() * .7);
+      const gr = g.createRadialGradient(0, 0, 0, 0, 0, r);
+      gr.addColorStop(0, `rgba(255,245,234,${al})`); gr.addColorStop(1, 'rgba(255,240,226,0)'); g.fillStyle = gr; g.fillRect(-r, -r, r * 2, r * 2); g.restore();
+    }
+    return c;
+  }
+  let tex = null;
+  function build() {
+    tex = [cloud(), cloud(), cloud()];
+    for (let i = 0; i < N; i++) { const el = document.createElement('canvas'); el.width = el.height = TOUCH ? 96 : 160; el.getContext('2d').drawImage(tex[i % 3], 0, 0, el.width, el.height); box.appendChild(el); pool.push({ el, busy: false }); }
+  }
+  let acc = 0, last = 0, side = 0;
+  function spawn(speed, dir) {
+    const p = pool.find(x => !x.busy); if (!p) return;
+    p.busy = true;
+    const size = p.el.offsetWidth || 400;
+    side = (side + 1) % 3;
+    /* mostly along the edges so the text stays readable */
+    const fx = side === 0 ? Math.random() * .22 : side === 1 ? .78 + Math.random() * .22 : .2 + Math.random() * .6;
+    const x = fx * W - size / 2, y = innerHeight - size * (.45 + Math.random() * .2);
+    const dx = (Math.random() - .5) * 220, rise = innerHeight * (.35 + Math.random() * .4) * (dir > 0 ? 1 : .75);
+    const peak = clamp(.45 + speed * .22, .45, .95) * (side === 2 ? .6 : 1) * (TOUCH ? 1.3 : 1), rot = (Math.random() - .5) * 70, s0 = .45 + Math.random() * .3, s1 = (TOUCH ? 1.1 : 1.35) + Math.random() * (TOUCH ? .4 : .8);
+    p.el.style.visibility = 'visible';
+    const an = p.el.animate([
+      { opacity: 0, transform: `translate3d(${x}px,${y + 60}px,0) scale(${s0}) rotate(0deg)` },
+      { opacity: peak, transform: `translate3d(${x + dx * .35}px,${y - rise * .35}px,0) scale(${s0 + (s1 - s0) * .45}) rotate(${rot * .4}deg)`, offset: .28 },
+      { opacity: 0, transform: `translate3d(${x + dx}px,${y - rise}px,0) scale(${s1}) rotate(${rot}deg)` }
+    ], { duration: 2200 + Math.random() * 1500, easing: 'cubic-bezier(.2,.55,.35,1)' });
+    an.onfinish = an.oncancel = () => { p.busy = false; p.el.style.visibility = 'hidden'; };
+  }
+  function scroll(ds, now) {
+    acc = Math.min(acc + Math.abs(ds), 600);
+    const step = TOUCH ? 220 : 110;
+    if (acc < step || now - last < (TOUCH ? 220 : 110)) return;
+    if (!tex) build();
+    spawn(Math.abs(ds) / 16, Math.sign(ds)); acc -= step; last = now;
+  }
+  return { scroll };
 })();
 
 /* ============ full-screen menu ============ */
@@ -2029,8 +2323,13 @@ ATM.size(); geometry();
 /* ============ WOW: look inside (three.js, loaded on demand) ============ */
 const PANO = (() => {
   const box = $('#pano'), fb = $('#panoFb'); let begun = false, ready = false, R3 = null, calm = 0, pS = 0, acc = 0;
+  /* REAL 360° TOUR: put the owner's equirectangular panorama (2:1, e.g. 4096×2048) into the media folder
+     and list it here as { name: 'Баня на 8', src: 'path to the file' }. Tabs and full rotation appear by themselves. */
+  const TOUR360 = [];
   const SC = { banya: { src: TOUCH ? 'img/7598370.webp' : 'img/pano-banya.webp', h: 104, steam: [[-14, 6], [-18, -2], [-8, 10], [6, 4], [14, 8], [-22, 12]] },
                chan: { src: TOUCH ? 'img/31189380.webp' : 'img/pano-chan.webp', h: 98, steam: [[-6, -2], [0, -4], [6, -1], [-2, 2], [10, -3], [-10, 0]] } };
+  TOUR360.forEach((x, i) => { SC['tour' + i] = { src: x.src, full: true }; });
+  if (TOUR360.length) fb.src = TOUR360[0].src;
   let cur = 'banya', yaw = 0, pitch = 0, vy = 0, user = 0, drag = null, vfov = 50, lim = { y: 0, p: 0 };
   function loadThree() {
     return new Promise((res, rej) => {
@@ -2058,12 +2357,12 @@ const PANO = (() => {
       {
         const tex = new T.Texture(bmp); tex.flipY = false; tex.generateMipmaps = false; tex.minFilter = T.LinearFilter; tex.needsUpdate = true;
         tex.encoding = T.sRGBEncoding;
-        const asp = tex.image.width / tex.image.height, hA = cfg.h * Math.PI / 180, vA = hA / asp * 1.06;
+        const asp = tex.image.width / tex.image.height, hA = cfg.full ? Math.PI * 2 : cfg.h * Math.PI / 180, vA = cfg.full ? Math.PI : hA / asp * 1.06;
         const geo = new T.SphereGeometry(500, 40, 28, 1.5 * Math.PI - hA / 2, hA, Math.PI / 2 - vA / 2, vA); geo.scale(-1, 1, 1);
         if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); mesh.material.map.dispose(); mesh.material.dispose(); }
         mesh = new T.Mesh(geo, new T.MeshBasicMaterial({ map: tex })); scene.add(mesh);
-        R3.hA = cfg.h; R3.vA = cfg.h / asp * 1.06;
-        sprites.forEach((o, i) => { const [ay, ap] = cfg.steam[i]; o.base = { ay, ap, r: 140 + i * 30 }; });
+        R3.full = !!cfg.full; R3.hA = cfg.full ? 360 : cfg.h; R3.vA = cfg.full ? 180 : cfg.h / asp * 1.06;
+        sprites.forEach((o, i) => { o.sp.visible = !cfg.full; if (cfg.full) { o.base = null; return; } const [ay, ap] = cfg.steam[i]; o.base = { ay, ap, r: 140 + i * 30 }; });
         yaw = 0; pitch = 0; resize(); box.classList.add('ready'); ready = true;
       }
     } };
@@ -2072,20 +2371,24 @@ const PANO = (() => {
       renderer.setSize(w, h, false); const asp = w / h; cam.aspect = asp;
       const hA = R3.hA || 100, vA = R3.vA || 66;
       vfov = Math.min(52, vA * .92, 2 * Math.atan(Math.tan(hA * .86 * Math.PI / 360) / asp) * 180 / Math.PI);
+      if (R3.full) vfov = asp < 1 ? 80 : 64;
       cam.fov = vfov; cam.updateProjectionMatrix();
       const hf = 2 * Math.atan(Math.tan(vfov * Math.PI / 360) * asp) * 180 / Math.PI;
-      lim = { y: Math.max(0, (hA - hf) / 2 - .5), p: Math.max(0, (vA - vfov) / 2 - .5) };
+      lim = R3.full ? { y: 1e9, p: 90 - vfov / 2 } : { y: Math.max(0, (hA - hf) / 2 - .5), p: Math.max(0, (vA - vfov) / 2 - .5) };
     }
     R3.resize = resize; new ResizeObserver(resize).observe(box);
     box.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; box.classList.add('drag', 'used'); user = 6; box.setPointerCapture(e.pointerId); });
     box.addEventListener('pointermove', e => { if (!drag) return; const k = vfov / box.clientHeight; const ny = drag.yaw - (e.clientX - drag.x) * k; vy = ny - yaw; yaw = ny; pitch = drag.pitch + (e.clientY - drag.y) * k; });
     const up = () => { drag = null; box.classList.remove('drag'); };
     box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+    const tabs = document.querySelector('.pano-tabs');
+    TOUR360.slice().reverse().forEach((x, k) => { const i = TOUR360.length - 1 - k, el = document.createElement('button'); el.type = 'button'; el.setAttribute('role', 'tab'); el.dataset.scene = 'tour' + i; el.textContent = x.name + ' · 360°'; tabs.prepend(el); });
+    if (TOUR360.length) tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.scene === 'tour0')));
     document.querySelectorAll('.pano-tabs button').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('.pano-tabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
       R3.setScene(b.dataset.scene);
     }));
-    R3.setScene('banya');
+    R3.setScene(TOUR360.length ? 'tour0' : 'banya');
   }
   function frame(t, dt, s) {
     const top = GEO.pano - s;
@@ -2096,7 +2399,7 @@ const PANO = (() => {
     }
     if (!ready || top > H || top + GEO.panoH < 0) return;
     if (TOUCH && !drag) { acc += dt; if (acc < .03) return; dt = acc; acc = 0; }
-    if (!drag) { if (user > 0) { user -= dt; yaw += vy; vy *= Math.pow(.02, dt); } else if (!RM) { yaw += (Math.sin(t * .18) * lim.y * .85 - yaw) * Math.min(1, dt * .8); pitch += (Math.sin(t * .11) * lim.p * .4 - pitch) * Math.min(1, dt * .6); } }
+    if (!drag) { if (user > 0) { user -= dt; yaw += vy; vy *= Math.pow(.02, dt); } else if (!RM) { if (R3.full) yaw += dt * 4; else yaw += (Math.sin(t * .18) * lim.y * .85 - yaw) * Math.min(1, dt * .8); pitch += (Math.sin(t * .11) * lim.p * .4 - pitch) * Math.min(1, dt * .6); } }
     yaw = clamp(yaw, -lim.y, lim.y); pitch = clamp(pitch, -lim.p, lim.p);
     const { cam, sprites, T } = R3;
     cam.rotation.y = -yaw * Math.PI / 180; cam.rotation.x = -pitch * Math.PI / 180;
