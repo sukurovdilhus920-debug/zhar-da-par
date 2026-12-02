@@ -924,9 +924,11 @@ html.touch .vapor{--vs:250px}
 
 /* videos */
 .vids{color:var(--cream);border-top:1px solid rgba(243,231,213,.1);padding-block:calc(110*var(--u)) calc(120*var(--u));padding-left:max(16px,calc(48*var(--u)),env(safe-area-inset-left,0px));padding-right:max(16px,calc(48*var(--u)),env(safe-area-inset-right,0px));transform:translateZ(0)}
-.vd-grid{display:grid;grid-template-columns:minmax(0,min(560px,66vh));justify-content:center}
-.gl-frame{padding:10px;border-radius:calc(28*var(--u));background:linear-gradient(135deg,#8a5730,#3a2113 42%,#734724 72%,#2f1b10);box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,220,180,.35)}
-.glass{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:calc(20*var(--u));background:#2a1a10;isolation:isolate;box-shadow:0 0 0 2px rgba(0,0,0,.45)}
+.vids{padding-left:0!important;padding-right:0!important;padding-bottom:0!important}
+.vids .sec-in{max-width:none}
+.vids .sec-head{margin-left:max(16px,calc(48*var(--u)),calc(50% - 650*var(--u)),env(safe-area-inset-left,0px));margin-right:16px}
+.gl-frame{padding:8px 0;background:linear-gradient(135deg,#8a5730,#3a2113 42%,#734724 72%,#2f1b10);box-shadow:inset 0 1px 0 rgba(255,220,180,.35)}
+.glass{position:relative;height:calc(100vh - 72*var(--u) - 16px);height:calc(100svh - 72*var(--u) - 16px);min-height:420px;overflow:hidden;background:#2a1a10;isolation:isolate;box-shadow:0 0 0 2px rgba(0,0,0,.45)}
 .glass video,.glass canvas{position:absolute;inset:0;width:100%;height:100%}
 .glass video{object-fit:cover}
 .glass canvas{opacity:.96;touch-action:pan-y;cursor:crosshair}
@@ -966,10 +968,10 @@ html.touch .vapor{--vs:250px}
 @keyframes vdp{0%{box-shadow:0 0 0 0 rgba(227,160,74,.55)}100%{box-shadow:0 0 0 28px rgba(227,160,74,0)}}
 @media (max-aspect-ratio:1/1){
   .vids{padding-block:calc(76*var(--u)) calc(84*var(--u));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .vd-grid{grid-template-columns:minmax(0,560px)}
-  .gl-frame{padding:7px;border-radius:22px}.glass{border-radius:16px}
+  .vids .sec-head{margin-left:max(16px,env(safe-area-inset-left,0px))}
+  .gl-frame{padding:6px 0}.glass{height:calc(100vh - 84px);height:calc(100svh - 84px)}
   .gl-hint{top:12px;font-size:10.5px}
-  .gl-go{bottom:12px;gap:10px;padding:7px 18px 7px 7px}.gl-ico{width:44px;height:44px}.gl-txt b{font-size:13.5px}.gl-txt small{font-size:10.5px}
+  .gl-go{bottom:18px;gap:10px;padding:7px 18px 7px 7px}.gl-ico{width:44px;height:44px}.gl-txt b{font-size:13.5px}.gl-txt small{font-size:10.5px}
 }
 
 @media (max-aspect-ratio:1/1) and (min-width:600px){ #tileL .ph{background-position:50% 55%!important} }
@@ -2350,7 +2352,10 @@ const PUFF = (() => {
 
 /* ============ WOW: fogged window in front of the steam-room film ============ */
 (function glassFilm() {
-  const SRC = 'media/parnaya.mp4', POSTER = 'media/parnaya-poster.webp';
+  const TALL = { src: 'media/parnaya.mp4', poster: 'media/parnaya-poster.webp' };
+  const WIDE = { src: 'media/parnaya-wide.mp4', poster: 'media/parnaya-wide-poster.webp' };
+  const pick = () => innerWidth > innerHeight ? WIDE : TALL;
+  let F = null;
   const box = $('#glass'), v = $('#glVid'), c = $('#glFog'), g = c.getContext('2d'), go = $('#glGo');
   const cine = $('#cine'), cv = $('#cineVid'), bar = $('#cineBar'), end = $('#cineEnd');
   const fog = document.createElement('canvas'), brush = document.createElement('canvas');
@@ -2360,7 +2365,7 @@ const PUFF = (() => {
   const shrink = (src, w, h) => { const o = document.createElement('canvas'); o.width = Math.max(1, Math.round(w)); o.height = Math.max(1, Math.round(h)); const x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, o.width, o.height); return o; };
   function paint() {
     const bw = box.clientWidth, bh = box.clientHeight; if (!bw || !img) return;
-    W = Math.min(720, Math.round(bw * Math.min(devicePixelRatio || 1, 1.5))); H = Math.round(W * bh / bw);
+    W = Math.min(1280, Math.round(bw * Math.min(devicePixelRatio || 1, 1.5))); H = Math.round(W * bh / bw);
     c.width = fog.width = W; c.height = fog.height = H;
     const f = fog.getContext('2d'), k = Math.max(W / img.width, H / img.height), cut = document.createElement('canvas');
     cut.width = W >> 1; cut.height = H >> 1;
@@ -2369,13 +2374,13 @@ const PUFF = (() => {
     let t = shrink(cut, W / 5, H / 5); t = shrink(t, W / 11, H / 11); t = shrink(t, W / 22, H / 22); t = shrink(t, W / 9, H / 9); t = shrink(t, W / 3, H / 3);
     f.imageSmoothingQuality = 'high'; f.drawImage(t, 0, 0, W, H);
     f.fillStyle = 'rgba(190,188,187,.5)'; f.fillRect(0, 0, W, H);
-    for (let i = 0; i < 46; i++) { const x = Math.random() * W, y = Math.random() * H, r = W * (.07 + Math.random() * .2), gr = f.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(240,238,236,.13)'); gr.addColorStop(1, 'rgba(240,238,236,0)'); f.fillStyle = gr; f.fillRect(x - r, y - r, r * 2, r * 2); }
-    const u = W / 600, dot = (x, y, r, col) => { f.fillStyle = col; f.beginPath(); f.arc(x, y, r, 0, 7); f.fill(); };
+    for (let i = 0; i < 46; i++) { const x = Math.random() * W, y = Math.random() * H, r = (W + H) / 2 * (.07 + Math.random() * .18), gr = f.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(240,238,236,.13)'); gr.addColorStop(1, 'rgba(240,238,236,0)'); f.fillStyle = gr; f.fillRect(x - r, y - r, r * 2, r * 2); }
+    const u = Math.min(W, H) / 600, dot = (x, y, r, col) => { f.fillStyle = col; f.beginPath(); f.arc(x, y, r, 0, 7); f.fill(); };
     const drop = (x, y, r) => { dot(x, y + r * .35, r, 'rgba(50,28,14,.3)'); dot(x, y, r * .86, 'rgba(255,238,222,.2)'); dot(x - r * .28, y - r * .32, r * .32, 'rgba(255,252,246,.8)'); };
-    for (let i = 0; i < 300; i++) drop(Math.random() * W, Math.random() * H, (.8 + Math.pow(Math.random(), 3) * 5) * u);
-    for (let i = 0; i < 7; i++) { const x = Math.random() * W, y = Math.random() * H * .65, len = (60 + Math.random() * 150) * u, gr = f.createLinearGradient(0, y, 0, y + len); gr.addColorStop(0, 'rgba(60,34,18,0)'); gr.addColorStop(1, 'rgba(60,34,18,.34)'); f.fillStyle = gr; f.fillRect(x - 1.6 * u, y, 3.2 * u, len); drop(x, y + len, 5 * u); }
+    for (let i = 0, n = Math.min(620, W * H / 1500); i < n; i++) drop(Math.random() * W, Math.random() * H, (.8 + Math.pow(Math.random(), 3) * 5) * u);
+    for (let i = 0, n = Math.round(7 * Math.max(1, W / H)); i < n; i++) { const x = Math.random() * W, y = Math.random() * H * .65, len = (60 + Math.random() * 150) * u, gr = f.createLinearGradient(0, y, 0, y + len); gr.addColorStop(0, 'rgba(60,34,18,0)'); gr.addColorStop(1, 'rgba(60,34,18,.34)'); f.fillStyle = gr; f.fillRect(x - 1.6 * u, y, 3.2 * u, len); drop(x, y + len, 5 * u); }
     g.globalCompositeOperation = 'source-over'; g.drawImage(fog, 0, 0);
-    R = W * .09;
+    R = Math.min(W, H) * .11;
   }
   function wipe(a, b, r = R) {
     g.globalCompositeOperation = 'destination-out';
@@ -2403,10 +2408,13 @@ const PUFF = (() => {
     const step = t => { if (!t0) t0 = t; const q = Math.min(1, (t - t0) / 1600), n = at(q); wipe(p, n, R * 1.25); p = n; if (q < 1) demo = requestAnimationFrame(step); };
     demo = requestAnimationFrame(step);
   }
+  function load() {
+    const f = F = pick();
+    img = new Image(); img.onload = () => { if (f !== F) return; paint(); if (visible) setTimeout(hint, 700); }; img.src = f.poster;
+    v.poster = f.poster; v.preload = 'auto'; v.src = f.src; v._on = undefined;
+  }
   const near = new IntersectionObserver(es => {
-    if (!es.some(e => e.isIntersecting)) return; near.disconnect();
-    img = new Image(); img.onload = () => { paint(); if (visible) setTimeout(hint, 700); }; img.src = POSTER;
-    v.poster = POSTER; v.preload = 'auto'; v.src = SRC;
+    if (!es.some(e => e.isIntersecting)) return; near.disconnect(); load();
   }, { rootMargin: '700px 0px' });
   near.observe(box);
   /* if the first play() came before the file was there, try again */
@@ -2416,18 +2424,21 @@ const PUFF = (() => {
     if (cine.hidden) play(v, visible);
     if (visible && W) setTimeout(() => { if (visible) hint(); }, 500);
   }, { threshold: .45 }).observe(box);
-  let bw0 = 0;
-  new ResizeObserver(() => { const w = box.clientWidth; if (Math.abs(w - bw0) > 8) { bw0 = w; paint(); } }).observe(box);
+  let bw0 = 0, bh0 = 0;
+  new ResizeObserver(() => {
+    const w = box.clientWidth, h = box.clientHeight; if (Math.abs(w - bw0) <= 8 && Math.abs(h - bh0) <= 80) return;
+    bw0 = w; bh0 = h; if (F && F !== pick()) load(); else paint();
+  }).observe(box);
 
   /* full screen with sound: the window opens up */
   function resume() { const r = cv.play(); if (r && r.catch) r.catch(() => cine.classList.add('paused')); }
   function replay() { end.classList.remove('show'); cine.classList.remove('paused'); bar.style.transform = 'scaleX(0)'; try { cv.currentTime = 0; } catch (e) {} resume(); }
   function open() {
     const r = box.getBoundingClientRect();
-    cine.hidden = false; if (!cv.getAttribute('src')) cv.src = SRC;
+    cine.hidden = false; const f = F || pick(); if (cv.getAttribute('src') !== f.src) cv.src = f.src;
     cv.muted = false; replay(); v.pause(); v._on = undefined;
     if (lenis) lenis.stop(); ROOT.classList.add('lock'); SND.duck(true);
-    if (!RM && cine.animate) cine.animate([{ clipPath: `inset(${r.top}px ${ROOT.clientWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 24px)` }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 700, easing: 'cubic-bezier(.7,0,.2,1)' });
+    if (!RM && cine.animate) cine.animate([{ clipPath: `inset(${Math.max(0, r.top)}px 0px ${Math.max(0, innerHeight - r.bottom)}px 0px)` }, { clipPath: 'inset(0px 0px 0px 0px)' }], { duration: 700, easing: 'cubic-bezier(.7,0,.2,1)' });
     cine.classList.remove('go'); void cine.offsetWidth; cine.classList.add('go');
     $('#cineX').focus({ preventScroll: true });
   }
