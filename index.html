@@ -10,15 +10,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Жар да Пар — русские бани и чан">
 <meta property="og:description" content="Бани на 8 и 12 гостей, горячий чан и мангал на своём дворе. Цены от 1 200 ₽ в час.">
-<meta property="og:image" content="https://sukurovdilhus920-debug.github.io/zhar-da-par/og.jpg?v=2">
+<meta property="og:image" content="https://sukurovdilhus920-debug.github.io/zhar-da-par/og.jpg?v=3">
 <meta property="og:url" content="https://sukurovdilhus920-debug.github.io/zhar-da-par/">
 <link rel="canonical" href="https://sukurovdilhus920-debug.github.io/zhar-da-par/">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","additionalType":"https://schema.org/PublicBath","name":"Жар да Пар","description":"Русские бани на 8 и 12 гостей, горячий чан, собственный двор с мангалом у каждой бани.","priceRange":"1200–1700 ₽/час","image":"https://sukurovdilhus920-debug.github.io/zhar-da-par/og.jpg?v=2","url":"https://sukurovdilhus920-debug.github.io/zhar-da-par/","makesOffer":[{"@type":"Offer","name":"Баня на 8 человек","price":"1200","priceCurrency":"RUB","unitText":"час"},{"@type":"Offer","name":"Баня на 12 человек","price":"1400","priceCurrency":"RUB","unitText":"час"},{"@type":"Offer","name":"Чан","price":"2500","priceCurrency":"RUB"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","additionalType":"https://schema.org/PublicBath","name":"Жар да Пар","description":"Русские бани на 8 и 12 гостей, горячий чан, собственный двор с мангалом у каждой бани.","priceRange":"1200–1700 ₽/час","image":"https://sukurovdilhus920-debug.github.io/zhar-da-par/og.jpg?v=3","url":"https://sukurovdilhus920-debug.github.io/zhar-da-par/","makesOffer":[{"@type":"Offer","name":"Баня на 8 человек","price":"1200","priceCurrency":"RUB","unitText":"час"},{"@type":"Offer","name":"Баня на 12 человек","price":"1400","priceCurrency":"RUB","unitText":"час"},{"@type":"Offer","name":"Чан","price":"2500","priceCurrency":"RUB"}]}</script>
 <link rel="preload" href="fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ruslan-display-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/old-standard-tt-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/chimney-poster.webp" as="image">
+<link rel="preload" href="media/srub-poster.webp" as="image">
 <style>
 /* Layout: fixed full-screen stage. Loader tile -> full-bleed dark hero with a chan built from sparks. 1u = 1px at 1440x900 */
 @font-face{font-family:'Inter';font-weight:100 700;font-display:block;src:url(fonts/inter-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -43,7 +43,7 @@
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   --serif:'Cormorant Garamond','Times New Roman',Georgia,serif;
   --u:min(calc(100vw / 1440), calc(100vh / 900));
-  color-scheme:light; --navc:rgb(26,20,12);
+  color-scheme:light; --navc:#fff;
   /* type tokens (switchable sets below) */
   --disp:'Ruslan Display',Georgia,serif; --dw:400; --dbw:400; --dbs:normal; --dtt:uppercase; --dls:.01em; --ds:1.08; --pds:.7;
   --logo:'Ruslan Display',Georgia,serif; --lw:400; --ltt:uppercase; --lls:.06em; --text:'Old Standard TT',Georgia,serif; --acc:'Old Standard TT',Georgia,serif;
@@ -72,10 +72,10 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--amber);outline-offs
 .vid canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .vmedia{position:absolute;inset:0}
 .vmedia > *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.poster{background:url(media/chimney-poster.webp) center/cover no-repeat}
+.poster{background:url(media/srub-poster.webp) center/cover no-repeat}
 #hv{transform:translateZ(0)}
 .vid::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--grow);
-  background:linear-gradient(180deg,rgba(14,12,11,.45),transparent 20%,transparent 78%,rgba(14,12,11,.4)),linear-gradient(90deg,rgba(14,12,11,.5),transparent 30%,transparent 56%,rgba(14,12,11,.62))}
+  background:linear-gradient(180deg,rgba(14,11,9,.78),rgba(14,11,9,.3) 14%,transparent 30%,transparent 76%,rgba(14,11,9,.55)),linear-gradient(90deg,rgba(14,11,9,.8),rgba(14,11,9,.45) 24%,transparent 40%,transparent 54%,rgba(14,11,9,.72))}
 
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;height:calc(72*var(--u));color:var(--navc);z-index:60;transition:background-color .35s}
@@ -820,29 +820,15 @@ html[data-time="night"] .vid::after{background:linear-gradient(180deg,rgba(6,8,1
 @media (prefers-reduced-motion:reduce){ .cert{animation:none} }
 
 
-/* ===== intro: door into the steam room ===== */
 #stage{background:var(--stage)}
 .glow,.caption{display:none}
-.door{position:fixed;inset:0;z-index:80;perspective:1700px;pointer-events:none;overflow:hidden}
-.door::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 50%,rgba(255,226,180,.95),rgba(255,170,90,.55) 40%,transparent 75%);opacity:var(--flash,0);pointer-events:none}
-.leaf{position:absolute;top:0;width:50%;height:100%;display:block;will-change:transform;backface-visibility:hidden;box-shadow:0 0 60px rgba(0,0,0,.6)}
-.leaf.l{left:0;transform-origin:0 50%}
-.leaf.r{right:0;transform-origin:100% 50%}
-.gap{position:absolute;left:50%;top:0;bottom:0;width:4px;translate:-50% 0;background:linear-gradient(180deg,rgba(255,200,120,.2),#ffe1a8 30%,#fff2d6 50%,#ffe1a8 70%,rgba(255,200,120,.2));
-  box-shadow:0 0 18px 6px rgba(255,170,80,.65),0 0 90px 30px rgba(255,140,60,.35);animation:gapfl 1.4s ease-in-out infinite alternate;transform:scaleX(var(--gw,1))}
-@keyframes gapfl{0%{opacity:.75}35%{opacity:1}60%{opacity:.82}100%{opacity:.95}}
-.door-steam{position:absolute;left:50%;top:0;bottom:0;width:0}
-.door-steam i{position:absolute;left:-60px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,244,230,.55),rgba(255,240,225,0) 70%);filter:blur(6px);opacity:0;animation:dsteam 4s ease-out infinite}
-.door-steam i:nth-child(1){bottom:30%;animation-delay:0s}.door-steam i:nth-child(2){bottom:55%;animation-delay:.8s}.door-steam i:nth-child(3){bottom:15%;animation-delay:1.6s}.door-steam i:nth-child(4){bottom:70%;animation-delay:2.4s}.door-steam i:nth-child(5){bottom:42%;animation-delay:3.2s}
-@keyframes dsteam{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:.8}100%{opacity:0;transform:translate(var(--dx,30px),-160px) scale(1.8)}}
-.door-steam i:nth-child(even){--dx:-40px}
-.door-txt{position:absolute;left:0;right:0;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;transition:opacity .6s}
-.door-txt b{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(44px,calc(120*var(--u)),150px);line-height:.9;letter-spacing:.04em;color:rgba(28,13,5,.86);
-  text-shadow:0 1px 0 rgba(255,200,140,.28),0 -1px 0 rgba(0,0,0,.5);mix-blend-mode:multiply}
-.door-txt span{font-family:var(--text);font-style:italic;font-size:clamp(15px,calc(20*var(--u)),22px);color:rgba(255,226,186,.82);text-shadow:0 2px 12px rgba(0,0,0,.7)}
+/* entrance: the picture settles in softly */
+.vid{transition:opacity 1.1s ease}
+.vmedia{scale:1;transition:scale 2.6s cubic-bezier(.16,1,.3,1)}
+#stage:not(.seen) .vid{opacity:0}
+#stage:not(.seen) .vmedia{scale:1.06}
 @media (max-aspect-ratio:1/1){
-  .vmedia{left:calc(50% + min(260vw,150vh) * .19 - 10vw)}
-  .door-txt b{font-size:clamp(30px,11.2vw,64px)}
+  .vmedia{left:calc(50% + min(260vw,150vh) * .06)}
 }
 
 
@@ -861,6 +847,8 @@ html[data-time="night"] .vmedia::after{content:"";position:absolute;inset:0;back
 .after{overflow-x:clip}
 .ptitle,.pcopy,.pdisc,.tcard{z-index:2}
 .puff-hint{bottom:auto;top:calc(72*var(--u) + 14px)}
+.award{background:rgba(16,12,9,.58)}
+.hdisc,.tlive,.explore{text-shadow:0 1px 10px rgba(0,0,0,.65)}
 html.js [data-rv]{opacity:0;transform:translate3d(var(--rvdx,0px),56px,0) rotate(var(--rvr,0deg));
   transition:opacity .8s cubic-bezier(.16,1,.3,1) var(--rvd,0ms),transform 1s cubic-bezier(.16,1,.3,1) var(--rvd,0ms),border-color .4s,box-shadow .4s}
 html.js [data-rv].in{opacity:1;transform:none}
@@ -907,7 +895,7 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
 
 @media (max-aspect-ratio:1/1){
   .vmedia{-webkit-mask-image:none;mask-image:none}
-  .vid::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,var(--stage) 4%,transparent 18%,transparent 62%,var(--stage) 86%)}
+  .vid::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,var(--stage) 5%,rgba(24,20,17,.62) 14%,rgba(24,20,17,.5) 34%,transparent 46%,transparent 62%,var(--stage) 86%)}
   .award,.pcard{bottom:calc(10.4% + var(--bar))}
   .explore{top:calc(93.2% - var(--bar))}
   .puff-hint{top:54vh}
@@ -917,7 +905,7 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
   .cert-foot{margin-top:2px;letter-spacing:.14em}
 }
 
-@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} .door{display:none} html.js [data-rv]{opacity:1;transform:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} html.js [data-rv]{opacity:1;transform:none} }
 </style>
 </head>
 <body>
@@ -940,12 +928,6 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
     <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#atmo">Атмосфера</a><a href="#inside">Загляните внутрь</a><a href="#booking">Бронирование</a><a href="#gift">Сертификат</a><a href="#faq">Вопросы</a>
   </nav>
   <p>Предоплата 30% · Тишина после 23:00</p>
-</div>
-<div class="door" id="door" aria-hidden="true">
-  <canvas class="leaf l" id="leafL"></canvas><canvas class="leaf r" id="leafR"></canvas>
-  <div class="gap"></div>
-  <div class="door-steam"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="door-txt" id="doorTxt"><b>Жар да Пар</b><span>Здесь начинается настоящий пар</span></div>
 </div>
 <div id="stage" class="pre">
   <div class="glow" id="glow" aria-hidden="true"></div>
@@ -1445,7 +1427,6 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
 </main>
 
 
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1528,14 +1509,14 @@ function measure() {
   if (portrait) { const vw = Math.min(2.6 * W, 1.5 * H), vh = vw * 1080 / 1920; vrect = { x: W / 2 - vw / 2, y: .44 * H - vh / 2, w: vw, h: vh }; }
   else { const k = Math.max(W / 1920, H / 1080); vrect = { x: (W - 1920 * k) / 2, y: (H - 1080 * k) / 2, w: 1920 * k, h: 1080 * k }; }
   BIG = vrect.w * Math.min(devicePixelRatio || 1, 2) > 1400 && W > 560;
-  if (!hv.getAttribute('src')) hv.src = BIG ? 'media/chimney-1080.mp4' : 'media/chimney-720.mp4';
+  if (!hv.getAttribute('src')) hv.src = BIG ? 'media/srub-1080.mp4' : 'media/srub-720.mp4';
 }
 
 vid.style.clipPath = 'none';
 stage.style.setProperty('--grow', '1');
 ROOT.style.setProperty('--navc', '#fff');
 function applyIntro(t) {
-  t -= DOOR_SHIFT;
+  t -= INTRO_SHIFT;
   const tm = easeInOutCubic(seg(t, .96, 1.488));
   Object.assign(fg(title), { y: 30 * (1 - tm), op: tm });
   const cs = easeOutCubic(seg(t, 1.0, 1.6));
@@ -1647,87 +1628,18 @@ setInterval(() => {
 
 /* ============ loop ============ */
 const TOFF = parseFloat(new URLSearchParams(location.search).get('t')) || 0;
-const DOOR_OPEN = 1.0, DOOR_DUR = 1.7, DOOR_SHIFT = 1.45;
-/* intro door: two plank leaves drawn on canvas, light through the gap, swing open, steam bursts out */
-const DOOR = (() => {
-  const el = $('#door'), L = $('#leafL'), Rr = $('#leafR'), txt = $('#doorTxt');
-  let gone = false, burst = false;
-  let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647, (seed - 1) / 2147483646);
-  function leaf(cv, mirror) {
-    const w = Math.ceil(innerWidth / 2), h = innerHeight, k = Math.min(devicePixelRatio || 1, 1.5);
-    cv.width = Math.round(w * k); cv.height = Math.round(h * k);
-    const g = cv.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0);
-    if (mirror) { g.translate(w, 0); g.scale(-1, 1); }
-    seed = mirror ? 7 : 3;
-    const n = Math.max(3, Math.round(w / 120)), pw = w / n;
-    for (let i = 0; i < n; i++) {
-      const x = i * pw, tone = (rnd() - .5) * 26;
-      const gr = g.createLinearGradient(x, 0, x + pw, 0);
-      gr.addColorStop(0, `rgb(${92 + tone},${58 + tone * .7},${32 + tone * .4})`); gr.addColorStop(.5, `rgb(${108 + tone},${70 + tone * .7},${40 + tone * .4})`); gr.addColorStop(1, `rgb(${84 + tone},${52 + tone * .7},${29 + tone * .4})`);
-      g.fillStyle = gr; g.fillRect(x, 0, pw, h);
-      for (let j = 0; j < pw / 2.6; j++) {
-        const gx = x + rnd() * pw, amp = 1 + rnd() * 3, fr = .004 + rnd() * .01, ph = rnd() * 6.28;
-        g.strokeStyle = rnd() < .55 ? `rgba(40,20,8,${.08 + rnd() * .14})` : `rgba(255,210,160,${.03 + rnd() * .06})`; g.lineWidth = .6 + rnd() * 1.2;
-        g.beginPath(); for (let y = 0; y <= h; y += 12) { const xx = gx + Math.sin(y * fr + ph) * amp; y ? g.lineTo(xx, y) : g.moveTo(xx, y); } g.stroke();
-      }
-      if (rnd() < .7) { const kx = x + pw * (.3 + rnd() * .4), ky = h * (.25 + rnd() * .55); for (let r = 9; r > 1; r -= 2) { g.strokeStyle = `rgba(45,22,8,${.18 + (9 - r) * .03})`; g.lineWidth = 1.2; g.beginPath(); g.ellipse(kx, ky, r * .7, r * 1.6, 0, 0, 7); g.stroke(); } }
-      g.fillStyle = 'rgba(18,9,3,.85)'; g.fillRect(x, 0, 2.5, h); g.fillStyle = 'rgba(255,200,150,.12)'; g.fillRect(x + 2.5, 0, 1, h);
-    }
-    const board = (y, bh) => {
-      const gr = g.createLinearGradient(0, y, 0, y + bh); gr.addColorStop(0, '#8a5a31'); gr.addColorStop(.5, '#74482a'); gr.addColorStop(1, '#5b381f');
-      g.fillStyle = gr; g.fillRect(0, y, w, bh);
-      const sh = g.createLinearGradient(0, y + bh, 0, y + bh + 18); sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.fillRect(0, y + bh, w, 18);
-      g.fillStyle = 'rgba(255,220,170,.18)'; g.fillRect(0, y, w, 1.5);
-      for (let i = 0; i < n; i++) for (const yy of [y + bh * .3, y + bh * .7]) { const nx = i * pw + pw / 2; g.fillStyle = '#1b1410'; g.beginPath(); g.arc(nx, yy, 3.2, 0, 7); g.fill(); g.fillStyle = 'rgba(255,230,200,.35)'; g.beginPath(); g.arc(nx - 1, yy - 1, 1.1, 0, 7); g.fill(); }
-    };
-    const bh = Math.max(34, h * .075), y1 = h * .16, y2 = h * .78;
-    g.save(); g.beginPath(); g.moveTo(0, y2); g.lineTo(0, y2 - bh * 1.15); g.lineTo(w, y1 + bh); g.lineTo(w, y1 + bh * 2.15); g.closePath(); g.clip();
-    const dg = g.createLinearGradient(0, y2, w, y1); dg.addColorStop(0, '#6d4426'); dg.addColorStop(1, '#7e5130'); g.fillStyle = dg; g.fillRect(0, 0, w, h); g.restore();
-    g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, y2); g.lineTo(w, y1 + bh * 2.15); g.stroke();
-    board(y1, bh); board(y2, bh);
-    // light leaking from the steam room through the gap (gap is at x = w)
-    g.globalCompositeOperation = 'lighter';
-    let lg = g.createLinearGradient(w, 0, w * .45, 0); lg.addColorStop(0, 'rgba(255,150,60,.42)'); lg.addColorStop(.25, 'rgba(255,120,40,.12)'); lg.addColorStop(1, 'rgba(255,120,40,0)');
-    g.fillStyle = lg; g.fillRect(0, 0, w, h);
-    g.globalCompositeOperation = 'source-over';
-    let vg = g.createLinearGradient(0, 0, 0, h); vg.addColorStop(0, 'rgba(0,0,0,.55)'); vg.addColorStop(.35, 'rgba(0,0,0,.08)'); vg.addColorStop(.7, 'rgba(0,0,0,.12)'); vg.addColorStop(1, 'rgba(0,0,0,.7)');
-    g.fillStyle = vg; g.fillRect(0, 0, w, h);
-    lg = g.createLinearGradient(0, 0, w * .5, 0); lg.addColorStop(0, 'rgba(0,0,0,.6)'); lg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = lg; g.fillRect(0, 0, w, h);
-    // forged handle near the gap
-    const hx = w - Math.max(34, w * .07), hy = h * .66, hk = Math.min(1, w / 420);
-    g.fillStyle = '#17110d'; g.fillRect(hx - 9 * hk, hy - 46 * hk, 18 * hk, 92 * hk);
-    g.fillStyle = 'rgba(255,190,120,.25)'; g.fillRect(hx + 7 * hk, hy - 46 * hk, 2 * hk, 92 * hk);
-    for (const yy of [hy - 36 * hk, hy + 36 * hk]) { g.fillStyle = '#3a2d23'; g.beginPath(); g.arc(hx, yy, 4 * hk, 0, 7); g.fill(); }
-    g.strokeStyle = '#2a211b'; g.lineWidth = 7 * hk; g.beginPath(); g.moveTo(hx, hy - 24 * hk); g.bezierCurveTo(hx - 34 * hk, hy - 20 * hk, hx - 34 * hk, hy + 20 * hk, hx, hy + 24 * hk); g.stroke();
-    g.strokeStyle = 'rgba(255,190,120,.45)'; g.lineWidth = 1.5 * hk; g.beginPath(); g.moveTo(hx - 2 * hk, hy - 20 * hk); g.bezierCurveTo(hx - 30 * hk, hy - 17 * hk, hx - 30 * hk, hy + 17 * hk, hx - 2 * hk, hy + 20 * hk); g.stroke();
-    // inner edge bevel
-    g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(w - 3, 0, 3, h);
-  }
-  function draw() { if (gone) return; leaf(L, false); leaf(Rr, true); }
-  function frame(t) {
-    if (gone) return;
-    if (RM) { el.style.display = 'none'; gone = true; return; }
-    const p = easeInOutCubic(seg(t, DOOR_OPEN, DOOR_OPEN + DOOR_DUR));
-    const a = p * 112;
-    L.style.transform = `rotateY(${(-a).toFixed(2)}deg)`; Rr.style.transform = `rotateY(${a.toFixed(2)}deg)`;
-    txt.style.opacity = (1 - seg(t, DOOR_OPEN - .35, DOOR_OPEN + .1)).toFixed(3);
-    el.style.setProperty('--gw', (1 + p * 80).toFixed(2));
-    el.style.setProperty('--flash', (Math.sin(Math.PI * clamp(p * 1.6)) * .85 * (1 - p * .6)).toFixed(3));
-    const gp = el.querySelector('.gap'); if (p > 0) gp.style.animation = 'none'; gp.style.opacity = (1 - p).toFixed(3);
-    if (!burst && t > DOOR_OPEN + .12) { burst = true; if (window.__doorPuff) window.__doorPuff(); }
-    if (t > DOOR_OPEN + DOOR_DUR + .1) { el.style.display = 'none'; gone = true; }
-  }
-  draw(); addEventListener('resize', draw);
-  return { frame };
-})();
+const INTRO_SHIFT = -.35;
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 scrollTo(0, 0);
 let lenis = null, hintDone = false, hintT = 0;
 /* phones scroll natively (smoothest possible); a mouse wheel gets a light, responsive inertia */
-if (!RM && !TOUCH && window.Lenis) {
-  try { lenis = new Lenis({ lerp: .11, wheelMultiplier: 1, smoothWheel: true }); lenis.stop(); } catch (e) { lenis = null; }
+ROOT.classList.add('lock');
+if (!RM && !TOUCH) {
+  const sc = document.createElement('script'); sc.src = 'https://unpkg.com/lenis@1.1.13/dist/lenis.min.js'; sc.async = true;
+  sc.onload = () => { try { lenis = new Lenis({ lerp: .11, wheelMultiplier: 1, smoothWheel: true }); if (!introDone || $('#mnu').classList.contains('open')) lenis.stop(); } catch (e) { lenis = null; } };
+  document.head.appendChild(sc);
 }
-if (!lenis && !RM) ROOT.classList.add('lock');
+if (RM) ROOT.classList.remove('lock');
 let geoT = 0, started = false, t0 = 0, last = performance.now(), introDone = false;
 function start() {
   if (started) return; started = true;
@@ -1754,8 +1666,8 @@ function loop(now) {
   const s = Math.max(0, lenis ? lenis.scroll : (window.scrollY || 0)); curS = s;
   const intro = !introDone;
   if (intro) {
-    applyIntro(ti); DOOR.frame(ti);
-    if (ti > 1.75 + DOOR_SHIFT) {
+    applyIntro(ti);
+    if (ti > 1.75 + INTRO_SHIFT) {
       introDone = true; if (lenis) lenis.start(); ROOT.classList.remove('lock');
       setTimeout(() => { for (const v of [pfog, fogv]) if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = BIG ? 'media/fog-1080.mp4' : 'media/fog-720.mp4'; } }, 600);
     }
@@ -1780,11 +1692,13 @@ addEventListener('resize', () => {
 });
 new ResizeObserver(() => { clearTimeout(geoT); geoT = setTimeout(geometry, 60); }).observe(afterEl);
 addEventListener('load', () => geometry());
-if (RM) start();
+if (RM) { stage.classList.add('seen'); start(); }
 else {
-  const vidP = new Promise(r => { if (hv.readyState >= 3) r(); else hv.addEventListener('canplay', r, { once: true }); });
-  Promise.all([document.fonts.ready, vidP]).then(() => { measure(); ATM.size(); geometry(); start(); });
-  setTimeout(start, 2500);
+  /* the poster is enough to begin: the video joins in as soon as it is ready */
+  const im = new Image(); im.src = 'media/srub-poster.webp';
+  const seen = im.decode().catch(() => {}).then(() => stage.classList.add('seen'));
+  Promise.all([document.fonts.ready, seen]).then(() => { measure(); ATM.size(); geometry(); start(); });
+  setTimeout(() => { stage.classList.add('seen'); start(); }, 1800);
 }
 
 /* ============ booking calculator ============ */
@@ -2053,13 +1967,6 @@ const PUFF = (() => {
     g.globalAlpha = 1;
     if (!P.length) { shown = false; c.style.display = 'none'; }
   }
-  window.__doorPuff = () => {
-    const cx = innerWidth / 2, h = innerHeight; show();
-    for (let i = 0; i < (TOUCH ? 20 : 38); i++) {
-      const y = h * (.1 + Math.random() * .85), dir = Math.random() < .5 ? -1 : 1;
-      P.push({ x: cx + (Math.random() - .5) * 40, y, vx: dir * (60 + Math.random() * 260), vy: -(20 + Math.random() * 90), s0: 80 + Math.random() * 120, s1: 380 + Math.random() * 420, life: 2.2 + Math.random() * 1.6, age: -Math.random() * .35, al: .2 + Math.random() * .16 });
-    }
-  };
   return { frame, showHint, hideHint };
 })();
 
