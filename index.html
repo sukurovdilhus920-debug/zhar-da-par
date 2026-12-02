@@ -924,7 +924,45 @@ html.touch .vapor{--vs:250px}
 
 /* videos */
 .vids{color:var(--cream);border-top:1px solid rgba(243,231,213,.1);padding-block:calc(110*var(--u)) calc(120*var(--u));padding-left:max(16px,calc(48*var(--u)),env(safe-area-inset-left,0px));padding-right:max(16px,calc(48*var(--u)),env(safe-area-inset-right,0px));transform:translateZ(0)}
-.vd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:calc(24*var(--u));justify-content:center}
+.vd-grid{display:grid;grid-template-columns:minmax(0,min(560px,66vh)) minmax(0,calc(300*var(--u)));gap:calc(28*var(--u));justify-content:center;align-items:end}
+.gl-frame{padding:10px;border-radius:calc(28*var(--u));background:linear-gradient(135deg,#8a5730,#3a2113 42%,#734724 72%,#2f1b10);box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,220,180,.35)}
+.glass{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:calc(20*var(--u));background:#2a1a10;isolation:isolate;box-shadow:0 0 0 2px rgba(0,0,0,.45)}
+.glass video,.glass canvas{position:absolute;inset:0;width:100%;height:100%}
+.glass video{object-fit:cover}
+.glass canvas{opacity:.96;touch-action:pan-y;cursor:crosshair}
+.glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 28%,transparent 72%,rgba(255,255,255,.06)),linear-gradient(180deg,transparent 55%,rgba(12,8,5,.6))}
+.gl-hint{position:absolute;left:50%;top:18px;translate:-50% 0;z-index:2;margin:0;display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;background:rgba(20,13,8,.66);color:var(--cream);font:600 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.gl-hint svg{width:18px;height:18px;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:glh 2.2s ease-in-out infinite}
+@keyframes glh{0%,100%{transform:translateX(-4px) rotate(-8deg)}50%{transform:translateX(5px) rotate(8deg)}}
+.glass.used .gl-hint{opacity:0}
+.gl-go{position:absolute;left:50%;bottom:20px;translate:-50% 0;z-index:2;display:flex;align-items:center;gap:14px;padding:10px 24px 10px 10px;border:0;border-radius:999px;background:var(--cream);color:var(--ink);cursor:pointer;text-align:left;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:scale .3s}
+.gl-go:hover{scale:1.04}
+.gl-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--amber);animation:vdp 2.4s ease-out infinite}
+.gl-ico svg{width:24px;height:24px;fill:var(--ink);margin-left:3px}
+.gl-txt{display:flex;flex-direction:column;gap:3px}
+.gl-txt b{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:max(14px,calc(18*var(--u)))}
+.gl-txt small{font:500 11.5px var(--sans);opacity:.7}
+.cine{position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse at 50% 45%,#3a2314,#0c0805 70%);display:flex;align-items:center;justify-content:center;overscroll-behavior:contain;touch-action:none}
+.cine[hidden]{display:none}
+.cine video{width:100%;height:100%;object-fit:contain;cursor:pointer}
+.cine-x{position:absolute;z-index:4;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));width:48px;height:48px;border-radius:50%;border:1px solid rgba(243,231,213,.35);background:rgba(20,13,8,.6);color:var(--cream);display:grid;place-items:center;cursor:pointer}
+.cine-x svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cine-bar{position:absolute;z-index:3;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom,0px));height:3px;border-radius:3px;background:rgba(243,231,213,.22);overflow:hidden}
+.cine-bar i{position:absolute;inset:0;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s linear}
+.cine-pp{position:absolute;z-index:3;left:50%;top:50%;translate:-50% -50%;width:84px;height:84px;border-radius:50%;background:var(--amber);display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s}
+.cine-pp svg{width:36px;height:36px;fill:var(--ink);margin-left:4px}
+.cine.paused .cine-pp{opacity:1}
+.cine-steam{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.cine-steam i{position:absolute;left:50%;top:60%;width:90vmax;height:90vmax;margin:-45vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(255,244,230,.85),rgba(255,236,215,.35) 55%,transparent);opacity:0}
+.cine.go .cine-steam i{animation:cst 1.8s cubic-bezier(.2,.6,.3,1) both}
+.cine.go .cine-steam i:nth-child(2){animation-delay:.12s;left:20%}
+.cine.go .cine-steam i:nth-child(3){animation-delay:.22s;left:82%;top:45%}
+@keyframes cst{0%{opacity:0;transform:scale(.35)}25%{opacity:.9}100%{opacity:0;transform:scale(1.7) translateY(-14%)}}
+.cine-end{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(12,8,5,.78);color:var(--cream);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.cine-end.show{opacity:1;visibility:visible}
+.cine-end p{margin:0 0 6px;font-family:var(--disp);text-transform:uppercase;font-size:clamp(30px,7vw,64px)}
+.cine-again{background:none;border:0;color:var(--cream);font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:12px;text-decoration:underline;text-underline-offset:5px}
+@media (prefers-reduced-motion:reduce){.gl-hint svg,.gl-ico{animation:none}.cine-steam{display:none}}
 .vd{position:relative;display:block;aspect-ratio:9/14;overflow:hidden;border-radius:calc(20*var(--u));border:1px solid var(--gl-bd)}
 .vd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .vd:hover img{transform:scale(1.05)}
@@ -937,8 +975,11 @@ html.touch .vapor{--vs:250px}
 .vd-cap small{font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
 @media (max-aspect-ratio:1/1){
   .vids{padding-block:calc(76*var(--u)) calc(84*var(--u));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .vd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .vd{aspect-ratio:9/15}
+  .vd-grid{grid-template-columns:minmax(0,560px);gap:14px}
+  .gl-frame{padding:7px;border-radius:22px}.glass{border-radius:16px}
+  .gl-hint{top:12px;font-size:10.5px}
+  .gl-go{bottom:12px;gap:10px;padding:7px 18px 7px 7px}.gl-ico{width:44px;height:44px}.gl-txt b{font-size:13.5px}.gl-txt small{font-size:10.5px}
+  .vd{aspect-ratio:16/9}
   .vd-play{width:54px;height:54px}.vd-play svg{width:24px;height:24px}
   .vd-cap{left:12px;right:12px;bottom:12px}.vd-cap b{font-size:15px}.vd-cap small{font-size:10px;letter-spacing:.1em}
 }
@@ -1101,6 +1142,18 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
 <div class="flies" id="flies" aria-hidden="true"></div>
 <div class="vapor" id="vapor" aria-hidden="true"></div>
 <canvas class="puff" id="puff" aria-hidden="true"></canvas>
+<div class="cine" id="cine" role="dialog" aria-modal="true" aria-label="Видео: заходим в парную" hidden>
+  <video id="cineVid" playsinline preload="none"></video>
+  <span class="cine-steam" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="cine-pp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg></span>
+  <button type="button" class="cine-x" id="cineX" aria-label="Закрыть видео"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <span class="cine-bar" aria-hidden="true"><i id="cineBar"></i></span>
+  <div class="cine-end" id="cineEnd">
+    <p>Пар ждёт</p>
+    <a class="sc-btn" id="cineBook" href="#booking">Забронировать</a>
+    <button type="button" class="cine-again" id="cineAgain">Смотреть ещё раз</button>
+  </div>
+</div>
 <p class="puff-hint" id="puffHint" aria-hidden="true">Кликните в любом месте — поддайте пару</p>
 <div class="forest" id="forest" aria-hidden="true"><div class="forest-in" id="forestIn"><div class="fp"></div><video id="fogv" muted playsinline loop preload="none"></video></div></div>
 <main class="after">
@@ -1318,11 +1371,18 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
     <div class="sec-in">
       <header class="sec-head" data-rv>
         <p class="eyebrow">ВИДЕО</p>
-        <h2 id="video-title">Посмотрите вживую</h2>
-        <p class="lead">Два ролика из нашей галереи в 2ГИС: заходим в парную и греемся у мангала.</p>
+        <h2 id="video-title">Заходим в парную</h2>
+        <p class="lead">Стекло запотело. Протрите его пальцем или мышью и заходите внутрь.</p>
       </header>
       <div class="vd-grid">
-        <a class="vd" href="https://2gis.ru/tomsk/gallery/firm/70000001109840294" target="_blank" rel="noopener" data-rv><img src="img/gis-20.webp" alt="Вход в парную" loading="lazy" decoding="async"><span class="vd-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg></span><span class="vd-cap"><b>Заходим в парную</b><small>Смотреть в 2ГИС</small></span></a>
+        <div class="gl-frame" data-rv>
+          <div class="glass" id="glass">
+            <video id="glVid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            <canvas id="glFog" aria-hidden="true"></canvas>
+            <p class="gl-hint" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5V4a1.5 1.5 0 0 1 3 0v6m0-4.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v6.5c0 4-2.5 7-7 7h-1c-3 0-4.3-1.3-6-4l-2.6-4.4a1.5 1.5 0 0 1 2.5-1.6L8 13"/></svg>Протрите стекло</p>
+            <button type="button" class="gl-go" id="glGo"><span class="gl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></span><span class="gl-txt"><b>Заходим в парную</b><small>На весь экран и со звуком</small></span></button>
+          </div>
+        </div>
         <a class="vd" href="https://2gis.ru/tomsk/gallery/firm/70000001109840294" target="_blank" rel="noopener" data-rv data-rvd="1"><img src="img/gis-38.webp" alt="Вечер у мангала" loading="lazy" decoding="async"><span class="vd-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg></span><span class="vd-cap"><b>Вечер у мангала</b><small>Смотреть в 2ГИС</small></span></a>
       </div>
     </div>
@@ -2255,7 +2315,7 @@ const SND = (() => {
     }
   }
   btn.addEventListener('click', () => set(!on));
-  return { hiss, swap() { if (forest) { const was = on; forest.src = night() ? 'media/forest-night.mp3' : 'media/forest-day.mp3'; if (was) forest.play().catch(() => {}); } } };
+  return { hiss, duck(v) { if (ctx && on) master.gain.setTargetAtTime(v ? 0 : .9, ctx.currentTime, .2); }, swap() { if (forest) { const was = on; forest.src = night() ? 'media/forest-night.mp3' : 'media/forest-day.mp3'; if (was) forest.play().catch(() => {}); } } };
 })();
 
 /* ============ WOW: steam puff on click ============ */
@@ -2276,7 +2336,7 @@ const PUFF = (() => {
     SND.hiss(1);
   }
   document.addEventListener('click', e => {
-    if (e.target.closest('a,button,input,select,textarea,label,summary,.pano,.cal,.mnu,.nav,.cert')) return;
+    if (e.target.closest('a,button,input,select,textarea,label,summary,.pano,.cal,.mnu,.nav,.cert,.glass,.cine')) return;
     burst(e.clientX, e.clientY);
     hideHint();
   });
@@ -2299,6 +2359,108 @@ const PUFF = (() => {
     if (!P.length) { shown = false; c.style.display = 'none'; }
   }
   return { frame, showHint, hideHint };
+})();
+
+/* ============ WOW: fogged window in front of the steam-room film ============ */
+(function glassFilm() {
+  const SRC = 'media/parnaya.mp4', POSTER = 'media/parnaya-poster.webp';
+  const box = $('#glass'), v = $('#glVid'), c = $('#glFog'), g = c.getContext('2d'), go = $('#glGo');
+  const cine = $('#cine'), cv = $('#cineVid'), bar = $('#cineBar'), end = $('#cineEnd');
+  const fog = document.createElement('canvas'), brush = document.createElement('canvas');
+  brush.width = brush.height = 128;
+  { const x = brush.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.55, 'rgba(0,0,0,.8)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); }
+  let W = 0, H = 0, R = 40, img = null, last = null, wiped = 0, timer = 0, steps = 0, visible = false, shown = false, demo = 0;
+  const shrink = (src, w, h) => { const o = document.createElement('canvas'); o.width = Math.max(1, Math.round(w)); o.height = Math.max(1, Math.round(h)); const x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, o.width, o.height); return o; };
+  function paint() {
+    const bw = box.clientWidth, bh = box.clientHeight; if (!bw || !img) return;
+    W = Math.min(720, Math.round(bw * Math.min(devicePixelRatio || 1, 1.5))); H = Math.round(W * bh / bw);
+    c.width = fog.width = W; c.height = fog.height = H;
+    const f = fog.getContext('2d'), k = Math.max(W / img.width, H / img.height), cut = document.createElement('canvas');
+    cut.width = W >> 1; cut.height = H >> 1;
+    cut.getContext('2d').drawImage(img, (W - img.width * k) / 4, (H - img.height * k) / 4, img.width * k / 2, img.height * k / 2);
+    /* blur that works in every browser: shrink in steps, stretch back in steps */
+    let t = shrink(cut, W / 5, H / 5); t = shrink(t, W / 11, H / 11); t = shrink(t, W / 22, H / 22); t = shrink(t, W / 9, H / 9); t = shrink(t, W / 3, H / 3);
+    f.imageSmoothingQuality = 'high'; f.drawImage(t, 0, 0, W, H);
+    f.fillStyle = 'rgba(190,188,187,.5)'; f.fillRect(0, 0, W, H);
+    for (let i = 0; i < 46; i++) { const x = Math.random() * W, y = Math.random() * H, r = W * (.07 + Math.random() * .2), gr = f.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(240,238,236,.13)'); gr.addColorStop(1, 'rgba(240,238,236,0)'); f.fillStyle = gr; f.fillRect(x - r, y - r, r * 2, r * 2); }
+    const u = W / 600, dot = (x, y, r, col) => { f.fillStyle = col; f.beginPath(); f.arc(x, y, r, 0, 7); f.fill(); };
+    const drop = (x, y, r) => { dot(x, y + r * .35, r, 'rgba(50,28,14,.3)'); dot(x, y, r * .86, 'rgba(255,238,222,.2)'); dot(x - r * .28, y - r * .32, r * .32, 'rgba(255,252,246,.8)'); };
+    for (let i = 0; i < 300; i++) drop(Math.random() * W, Math.random() * H, (.8 + Math.pow(Math.random(), 3) * 5) * u);
+    for (let i = 0; i < 7; i++) { const x = Math.random() * W, y = Math.random() * H * .65, len = (60 + Math.random() * 150) * u, gr = f.createLinearGradient(0, y, 0, y + len); gr.addColorStop(0, 'rgba(60,34,18,0)'); gr.addColorStop(1, 'rgba(60,34,18,.34)'); f.fillStyle = gr; f.fillRect(x - 1.6 * u, y, 3.2 * u, len); drop(x, y + len, 5 * u); }
+    g.globalCompositeOperation = 'source-over'; g.drawImage(fog, 0, 0);
+    R = W * .09;
+  }
+  function wipe(a, b, r = R) {
+    g.globalCompositeOperation = 'destination-out';
+    const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / (r * .22)));
+    for (let i = 1; i <= n; i++) { const x = a.x + (b.x - a.x) * i / n, y = a.y + (b.y - a.y) * i / n; g.drawImage(brush, x - r, y - r, r * 2, r * 2); }
+    wiped = performance.now(); steps = 0;
+    if (!timer) timer = setInterval(refog, 120);
+  }
+  /* the glass slowly mists over again */
+  function refog() {
+    if (performance.now() - wiped < 2800) return;
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = .045; g.drawImage(fog, 0, 0); g.globalAlpha = 1;
+    if (++steps > 90) { clearInterval(timer); timer = 0; }
+  }
+  const pos = e => { const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+  const mine = () => { box.classList.add('used'); cancelAnimationFrame(demo); shown = true; };
+  c.addEventListener('pointerdown', e => { mine(); last = pos(e); wipe(last, last); });
+  c.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' && !last) return; const p = pos(e); mine(); wipe(last || p, p); last = p; });
+  for (const n of ['pointerup', 'pointercancel', 'pointerleave']) c.addEventListener(n, () => { last = null; });
+  /* one swipe by itself shows what to do */
+  function hint() {
+    if (shown || !W) return; shown = true;
+    const at = q => ({ x: W * (.16 + .68 * (.5 - .5 * Math.cos(q * Math.PI))), y: H * (.4 + .1 * Math.sin(q * Math.PI * 3) + .08 * q) });
+    let t0 = 0, p = at(0);
+    const step = t => { if (!t0) t0 = t; const q = Math.min(1, (t - t0) / 1600), n = at(q); wipe(p, n, R * 1.25); p = n; if (q < 1) demo = requestAnimationFrame(step); };
+    demo = requestAnimationFrame(step);
+  }
+  const near = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return; near.disconnect();
+    img = new Image(); img.onload = () => { paint(); if (visible) setTimeout(hint, 700); }; img.src = POSTER;
+    v.poster = POSTER; v.preload = 'auto'; v.src = SRC;
+  }, { rootMargin: '700px 0px' });
+  near.observe(box);
+  /* if the first play() came before the file was there, try again */
+  v.addEventListener('canplay', () => { if (visible && cine.hidden) play(v, true); });
+  new IntersectionObserver(es => {
+    visible = es[es.length - 1].isIntersecting;
+    if (cine.hidden) play(v, visible);
+    if (visible && W) setTimeout(() => { if (visible) hint(); }, 500);
+  }, { threshold: .45 }).observe(box);
+  let bw0 = 0;
+  new ResizeObserver(() => { const w = box.clientWidth; if (Math.abs(w - bw0) > 8) { bw0 = w; paint(); } }).observe(box);
+
+  /* full screen with sound: the window opens up */
+  function resume() { const r = cv.play(); if (r && r.catch) r.catch(() => cine.classList.add('paused')); }
+  function replay() { end.classList.remove('show'); cine.classList.remove('paused'); bar.style.transform = 'scaleX(0)'; try { cv.currentTime = 0; } catch (e) {} resume(); }
+  function open() {
+    const r = box.getBoundingClientRect();
+    cine.hidden = false; if (!cv.getAttribute('src')) cv.src = SRC;
+    cv.muted = false; replay(); v.pause(); v._on = undefined;
+    if (lenis) lenis.stop(); ROOT.classList.add('lock'); SND.duck(true);
+    if (!RM && cine.animate) cine.animate([{ clipPath: `inset(${r.top}px ${ROOT.clientWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 24px)` }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 700, easing: 'cubic-bezier(.7,0,.2,1)' });
+    cine.classList.remove('go'); void cine.offsetWidth; cine.classList.add('go');
+    $('#cineX').focus({ preventScroll: true });
+  }
+  function close(back) {
+    if (cine.hidden) return;
+    cv.pause(); cine.hidden = true; end.classList.remove('show');
+    ROOT.classList.remove('lock'); if (lenis && introDone) lenis.start(); SND.duck(false);
+    if (visible) play(v, true);
+    if (back) go.focus({ preventScroll: true });
+  }
+  go.addEventListener('click', open);
+  $('#cineX').addEventListener('click', () => close(true));
+  $('#cineAgain').addEventListener('click', replay);
+  $('#cineBook').addEventListener('click', () => close(false));
+  cv.addEventListener('click', () => { if (cv.paused) resume(); else cv.pause(); });
+  cv.addEventListener('play', () => cine.classList.remove('paused'));
+  cv.addEventListener('pause', () => { if (!cv.ended) cine.classList.add('paused'); });
+  cv.addEventListener('timeupdate', () => { if (cv.duration) bar.style.transform = `scaleX(${cv.currentTime / cv.duration})`; });
+  cv.addEventListener('ended', () => end.classList.add('show'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(true); });
 })();
 
 /* ============ WOW: day / night (stars and fireflies are plain CSS animations) ============ */
