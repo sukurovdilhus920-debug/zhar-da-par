@@ -1129,7 +1129,7 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
         </div>
       </article>
       <article class="sc b12 hot" data-rv data-rvr="0">
-        <figure class="sc-ph"><span class="sc-badge">ДЛЯ БОЛЬШОЙ КОМПАНИИ</span><img src="img/gis-24.webp" alt="Парная с печью-каменкой" loading="lazy" decoding="async"></figure>
+        <figure class="sc-ph"><span class="sc-badge">ДЛЯ БОЛЬШОЙ КОМПАНИИ</span><img src="img/banya-12.webp" alt="Парная большой бани: широкие полки, печь с камнями и мягкий свет" loading="lazy" decoding="async"></figure>
         <div class="sc-body">
           <div class="sc-meta"><span>ДО 12 ГОСТЕЙ</span><span>ОТ 2 ЧАСОВ</span></div>
           <h3>Большая баня на 12 человек</h3>
@@ -1335,7 +1335,7 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
         <p class="lead">Потяните изображение мышью или пальцем, чтобы оглядеться по сторонам.</p>
       </header>
       <div class="pano" id="pano" data-rv>
-        <img class="pano-fb" id="panoFb" src="img/gis-37.webp" alt="Парная: полки, печь-каменка и кирпичная кладка" loading="lazy" decoding="async">
+        <img class="pano-fb" id="panoFb" src="img/banya-12.webp" alt="Парная: широкие полки, печь с камнями и кирпичная кладка" loading="lazy" decoding="async">
         <div class="pano-ui">
           <div class="pano-tabs" role="tablist" aria-label="Что показать">
             <button type="button" role="tab" aria-selected="true" data-scene="banya">Парная</button>
@@ -2363,7 +2363,7 @@ const PANO = (() => {
   /* REAL 360° TOUR: put the owner's equirectangular panorama (2:1, e.g. 4096×2048) into the media folder
      and list it here as { name: 'Баня на 8', src: 'path to the file' }. Tabs and full rotation appear by themselves. */
   const TOUR360 = [];
-  const SC = { banya: { src: 'img/gis-37.webp', h: 90, steam: [[-14, 6], [-18, -2], [-8, 10], [6, 4], [14, 8], [-22, 12]] },
+  const SC = { banya: { src: 'img/banya-12.webp', h: 90, steam: [[17, -6], [20, -4], [15, -2], [19, 2], [22, 5], [14, 7]] },
                chan: { src: 'img/gis-32.webp', h: 90, steam: [[-6, -2], [0, -4], [6, -1], [-2, 2], [10, -3], [-10, 0]] } };
   TOUR360.forEach((x, i) => { SC['tour' + i] = { src: x.src, full: true }; });
   if (TOUR360.length) fb.src = TOUR360[0].src;
