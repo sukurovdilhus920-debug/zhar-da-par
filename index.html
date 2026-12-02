@@ -755,21 +755,22 @@ html[data-time="night"] .vid::after{background:linear-gradient(180deg,rgba(6,8,1
 /* gift certificate */
 .gift-in{display:grid;grid-template-columns:1.05fr .95fr;gap:calc(60*var(--u));align-items:center}
 .cert-wrap{perspective:1100px}
-.cert{position:relative;aspect-ratio:1.6;max-width:100%;border-radius:calc(20*var(--u));overflow:hidden;color:var(--cream);
-  background:radial-gradient(120% 90% at 0% 0%,#3a2a1b,#1b140e 60%),#1b140e;box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 0 0 1px rgba(227,160,74,.4);
+.cert{position:relative;display:flex;flex-direction:column;max-width:100%;border-radius:calc(20*var(--u));overflow:hidden;color:var(--cream);
+  background:#fff;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(227,160,74,.6);
   transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1);animation:bob 6s ease-in-out infinite}
 .cert:hover{transition:transform .1s linear}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
-.cert-foil{position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,226,170,.38) 42%,rgba(227,160,74,.12) 50%,rgba(160,200,255,.12) 56%,transparent 72%);
+.cert-foil{position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,rgba(227,160,74,.22) 43%,rgba(255,214,150,.12) 50%,rgba(150,190,255,.1) 56%,transparent 70%);mix-blend-mode:multiply;
   background-size:260% 100%;background-position:var(--fx,60%) 0;pointer-events:none;transition:background-position .6s}
-.cert-in{position:absolute;inset:calc(14*var(--u));border:1px solid rgba(227,160,74,.55);border-radius:calc(12*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(8*var(--u));padding:calc(20*var(--u))}
-.cert-in::before{content:"";position:absolute;inset:6px;border:1px solid rgba(227,160,74,.22);border-radius:calc(9*var(--u))}
-.cert-logo{font-family:var(--disp);font-size:max(16px,calc(26*var(--u)));text-transform:uppercase;letter-spacing:.06em}
-.cert-kind{font:600 max(10px,calc(11.5*var(--u))) var(--sans);letter-spacing:.3em;color:var(--amber)}
-.cert-sum{font-family:var(--disp);font-weight:400;font-size:max(38px,calc(76*var(--u)));line-height:1;margin:calc(6*var(--u)) 0;background:linear-gradient(180deg,#ffd590,#e3a04a 55%,#b8661f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cert-for{font-family:var(--text);font-style:italic;font-size:max(14px,calc(18*var(--u)));color:rgba(243,231,213,.85)}
+.cert-face{position:relative;padding:3.5% 3%}
+.cert-face::before{content:"";position:absolute;inset:calc(10*var(--u));border:1px solid #c68c4c;border-radius:calc(11*var(--u));opacity:.55}
+.cert-face img{display:block;width:100%;height:auto;aspect-ratio:1400/986}
+.cert-band{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:calc(20*var(--u)) calc(30*var(--u));background:#0f0c0a;border-top:4px solid #c68c4c}
+.cert-meta{display:flex;flex-direction:column;gap:calc(7*var(--u));min-width:0}
+.cert-kind{font:600 max(9.5px,calc(11.5*var(--u))) var(--sans);letter-spacing:.24em;color:#c68c4c}
+.cert-sum{flex:none;font-family:var(--disp);font-weight:400;font-size:max(28px,calc(48*var(--u)));line-height:1;color:#f8ecd8;white-space:nowrap}
+.cert-for{font-family:var(--text);font-style:italic;font-size:max(14px,calc(18*var(--u)));color:rgba(243,231,213,.85);overflow-wrap:anywhere}
 .cert-for em{font-style:italic;color:var(--cream);border-bottom:1px dashed rgba(227,160,74,.6)}
-.cert-foot{margin-top:calc(10*var(--u));font:500 max(10px,calc(11*var(--u))) var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(243,231,213,.55)}
 .gift-form{padding:calc(34*var(--u));border-radius:calc(22*var(--u));background:var(--gl-bg);border:1px solid var(--gl-bd);text-shadow:var(--gl-ts)}
 .gift-form h2{font-size:calc(64*var(--u))}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:calc(24*var(--u)) 0 calc(8*var(--u))}
@@ -1042,10 +1043,7 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
   .award,.pcard{bottom:calc(10.4% + var(--bar))}
   .explore{top:calc(93.2% - var(--bar))}
   .puff-hint{top:54vh}
-  .cert-sum{font-size:clamp(34px,calc(50*var(--u)),76px);margin:0}
-  .cert-logo{font-size:max(16px,calc(19*var(--u)))}
-  .cert-in{gap:calc(5*var(--u));padding:calc(10*var(--u))}
-  .cert-foot{margin-top:2px;letter-spacing:.14em}
+  .cert-band{padding:14px 16px;gap:10px}.cert-sum{font-size:clamp(24px,7vw,40px)}.cert-kind{letter-spacing:.14em}
 }
 
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} html.js [data-rv]{opacity:1;transform:none} }
@@ -1557,14 +1555,12 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
     <div class="sec-in gift-in">
       <div class="cert-wrap" data-rv>
         <div class="cert" id="cert" data-tilt>
-          <div class="cert-foil" aria-hidden="true"></div>
-          <div class="cert-in">
-            <span class="cert-logo">Жар да Пар</span>
-            <span class="cert-kind">ПОДАРОЧНЫЙ СЕРТИФИКАТ</span>
+          <div class="cert-face"><img src="img/logo-cert.webp" width="1400" height="986" alt="Логотип «Жар да Пар»" loading="lazy" decoding="async"></div>
+          <div class="cert-band">
+            <span class="cert-meta"><span class="cert-kind">ПОДАРОЧНЫЙ СЕРТИФИКАТ</span><span class="cert-for">для <em id="certTo">самого дорогого человека</em></span></span>
             <b class="cert-sum" id="certSum">5 000 ₽</b>
-            <span class="cert-for">для <em id="certTo">самого дорогого человека</em></span>
-            <span class="cert-foot">русская баня · чан · мангал</span>
           </div>
+          <div class="cert-foil" aria-hidden="true"></div>
         </div>
       </div>
       <div class="gift-form" data-rv data-rvd="1">
