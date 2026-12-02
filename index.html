@@ -999,6 +999,41 @@ html.touch .vapor{--vs:250px}
   .puff-hint{top:61vh!important}
 }
 
+
+/* availability */
+.cal-d.av-free::before,.cal-d.av-part::before,.cal-d.av-full::before{content:"";position:absolute;left:22%;right:22%;bottom:4px;height:3px;border-radius:3px;background:#86bd68}
+.cal-d.av-part::before{background:linear-gradient(90deg,#86bd68 50%,#d0553c 50%)}
+.cal-d.av-full::before{background:#d0553c}
+.cal-d.av-full:not([aria-pressed="true"]):not(:disabled){opacity:.55}
+.cal-d.av-full b{text-decoration:line-through;text-decoration-thickness:1.5px}
+.cal-d:disabled::before{display:none}
+.av-lg{display:inline-flex;align-items:center;gap:8px}
+.av-lg::before{content:"";width:18px;height:4px;border-radius:3px;background:#86bd68}
+.av-lg.part::before{background:linear-gradient(90deg,#86bd68 50%,#d0553c 50%)}
+.av-lg.full::before{background:#d0553c}
+.av{margin-top:18px;padding:16px;border:1px solid rgba(243,231,213,.2);border-radius:16px;background:rgba(243,231,213,.04);display:grid;gap:16px}
+.av[hidden],.av-legend[hidden],.av-row[hidden]{display:none}
+.av-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+.av-top b{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:max(16px,calc(21*var(--u)))}
+.av-top span{font:500 12px var(--sans);color:rgba(243,231,213,.72)}
+.av-top span.demo{padding:5px 11px;border-radius:999px;background:rgba(227,160,74,.2);color:#ffd59a}
+.av-top span.fail,.av-top span.stale{color:#f0a48f}
+.av-row p{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline;margin:0 0 9px}
+.av-row p b{font:600 14px var(--sans)}
+.av-row p span{font:500 13px var(--sans);color:#f0c27c}
+.av-row p span.free{color:#a9d98c}
+.av-row p span.full{color:#f09a84}
+.av-hrs{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+.av-hrs button{min-height:38px;padding:0;border:1px solid rgba(134,189,104,.5);border-radius:8px;background:rgba(134,189,104,.16);color:var(--cream);font:600 13px var(--sans);font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .2s,border-color .2s}
+.av-hrs button:hover:not(:disabled){background:rgba(134,189,104,.42)}
+.av-hrs button.busy{border-color:rgba(208,85,60,.5);background:repeating-linear-gradient(135deg,rgba(208,85,60,.34) 0 5px,rgba(208,85,60,.14) 5px 10px);color:rgba(243,231,213,.6);text-decoration:line-through;cursor:not-allowed}
+.av-hrs button.tight{border-style:dashed;background:none;color:rgba(243,231,213,.55);cursor:not-allowed}
+.av-hrs button.past{border-color:rgba(243,231,213,.12);background:none;color:rgba(243,231,213,.3);cursor:default}
+.av-hrs button.sel{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.av-hint{margin:0;font:500 12px/1.45 var(--sans);color:rgba(243,231,213,.62)}.av-hint[hidden]{display:none}
+.sum-when.no{color:#f09a84}
+@media (max-aspect-ratio:1/1){.av{padding:13px}.av-hrs{grid-template-columns:repeat(8,minmax(0,1fr))}.av-hrs button{min-height:42px}}
+
 html.js [data-rv]{opacity:0;transform:translate3d(var(--rvdx,0px),56px,0) rotate(var(--rvr,0deg));
   transition:opacity .8s cubic-bezier(.16,1,.3,1) var(--rvd,0ms),transform 1s cubic-bezier(.16,1,.3,1) var(--rvd,0ms),border-color .4s,box-shadow .4s}
 html.js [data-rv].in{opacity:1;transform:none}
@@ -1487,7 +1522,7 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
       <header class="book-head" data-rv>
         <p class="eyebrow">БРОНИРОВАНИЕ</p>
         <h2 id="book-title">Выберите вечер</h2>
-        <p class="lead">В календаре цена часа на каждый день. Итог и предоплата пересчитываются вместе со скидками.</p>
+        <p class="lead">В календаре цена часа и свободное время каждой бани. Итог и предоплата пересчитываются вместе со скидками.</p>
       </header>
       <div class="bk" data-rv>
         <div class="bk-main">
@@ -1507,6 +1542,13 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
             <div class="cal-dow" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
             <div class="cal" id="cal" role="grid" aria-label="Выбор даты"></div>
             <div class="cal-legend"><span class="lg wd">Будни</span><span class="lg we">Выходные</span><span class="lg hd">Праздник</span></div>
+            <div class="cal-legend av-legend" id="avLegend" hidden><span class="av-lg free">Свободно</span><span class="av-lg part">Есть время</span><span class="av-lg full">Занято</span></div>
+            <div class="av" id="av" hidden aria-live="polite">
+              <div class="av-top"><b id="avTitle"></b><span id="avState"></span></div>
+              <div class="av-row" data-b="8"><p><b>Баня на 8</b><span></span></p><div class="av-hrs"></div></div>
+              <div class="av-row" data-b="12"><p><b>Большая баня на 12</b><span></span></p><div class="av-hrs"></div></div>
+              <p class="av-hint">Нажмите на зелёный час, чтобы выбрать начало. Пунктир: до следующей брони мало времени.</p>
+            </div>
           </div>
           <div class="bk-row">
             <div class="bk-f">
@@ -2049,6 +2091,121 @@ else {
   const firstHour = () => Math.max(9, new Date().getHours() + 1);
   if (firstHour() > st.start) { st.date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1); st.view = new Date(st.date.getFullYear(), st.date.getMonth(), 1); st.hours = minH(kind(st.date)); }
 
+  /* ---- availability ----
+     BUSY_URL: link to the owner's Google table script (ends with /exec). While it is empty the calendar
+     shows made-up bookings marked as a demo; set BUSY_DEMO to false to hide availability completely. */
+  const BUSY_URL = '', BUSY_DEMO = true, HORIZON = 180;
+  const BZ = { mode: BUSY_URL ? 'load' : BUSY_DEMO ? 'demo' : 'off', map: {}, at: 0, p: null };
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  function fillBusy(list) {
+    const m = {};
+    for (const x of list) {
+      if (!x || !/^\d{4}-\d\d-\d\d$/.test(x.d) || !['8', '12'].includes(String(x.b)) || !(x.to > x.from)) continue;
+      const day = m[x.d] = m[x.d] || { 8: [], 12: [] };
+      day[x.b].push([+x.from, +x.to]);
+    }
+    for (const k in m) for (const b of [8, 12]) m[k][b].sort((a, c) => a[0] - c[0]);
+    BZ.map = m;
+  }
+  function demoList() {
+    const out = [];
+    for (let n = 0; n < 75; n++) {
+      const d = plus(today, n), k = kind(d), key = iso(d);
+      let seed = 0; for (const ch of key) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      for (let i = 0; i < 4; i++) rnd();
+      for (const b of ['8', '12']) {
+        const busy = k === 'wd' ? .45 : .8;
+        if (k !== 'wd' && rnd() < .2) { out.push({ d: key, b, from: 9, to: 24 }); out.push({ d: iso(plus(d, 1)), b, from: 0, to: 2 }); continue; }
+        if (rnd() < busy * .6) { const a = 10 + Math.floor(rnd() * 3); out.push({ d: key, b, from: a, to: a + 2 + Math.floor(rnd() * 2) }); }
+        if (rnd() < busy) {
+          const a = 17 + Math.floor(rnd() * 4), e = a + 3 + Math.floor(rnd() * 2);
+          out.push({ d: key, b, from: a, to: Math.min(24, e) });
+          if (e > 24) out.push({ d: iso(plus(d, 1)), b, from: 0, to: e - 24 });
+        }
+      }
+    }
+    return out;
+  }
+  const has = d => (BZ.mode === 'demo' || BZ.mode === 'ok' || BZ.mode === 'stale') && d >= today && d <= plus(today, HORIZON - 1);
+  /* bookings of one evening: own hours plus the part after midnight */
+  function spans(b, d) {
+    const own = (BZ.map[iso(d)] || { 8: [], 12: [] })[b], nx = (BZ.map[iso(plus(d, 1))] || { 8: [], 12: [] })[b];
+    const all = own.concat(nx.map(x => [x[0] + 24, x[1] + 24])).sort((a, c) => a[0] - c[0]), out = [];
+    for (const x of all) { const l = out[out.length - 1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else out.push([x[0], x[1]]); }
+    return out;
+  }
+  const isFree = (b, d, a, h) => !has(d) || !spans(b, d).some(x => x[0] < a + h && x[1] > a);
+  const dayFrom = d => +d === +today ? firstHour() : 9;
+  function starts(b, d) { const mh = minH(kind(d)), r = []; for (let h = dayFrom(d); h <= 23; h++) if (isFree(b, d, h, mh)) r.push(h); return r; }
+  function maxHours(b, d, a) { let h = 0; while (h < 12 && isFree(b, d, a, h + 1)) h++; return h; }
+  const dayState = (b, d) => !has(d) ? '' : !starts(b, d).length ? 'full' : spans(b, d).some(x => x[0] < 24 && x[1] > dayFrom(d)) ? 'part' : 'free';
+  const SAY = { free: 'свободно', part: 'есть свободное время', full: 'занято' };
+  const hm = h => { const v = h % 24, w = Math.floor(v), mi = Math.round((v - w) * 60); return pad(w) + ':' + pad(mi); };
+  function busyText(b, d) {
+    const a0 = dayFrom(d), l = spans(b, d).filter(x => x[0] < 24 && x[1] > a0);
+    if (dayState(b, d) === 'full') return l.length ? 'занята весь день' : 'на сегодня уже поздно';
+    if (!l.length) return 'свободна весь день';
+    return 'занята ' + l.map(x => hm(Math.max(x[0], 0)) + '–' + hm(x[1])).join(', ');
+  }
+  function renderAv() {
+    const on = BZ.mode !== 'off', known = has(st.date);
+    $$('av').hidden = !on; $$('avLegend').hidden = !on;
+    if (!on) return;
+    $$('avTitle').textContent = `${st.date.getDate()} ${MONG[st.date.getMonth()]}`;
+    const S = $$('avState'); S.className = BZ.mode;
+    S.textContent = BZ.mode === 'demo' ? 'Демо: занятость для примера'
+      : BZ.mode === 'load' ? 'Проверяем свободное время…'
+      : BZ.mode === 'fail' ? 'Занятость не загрузилась. Время уточнит администратор'
+      : BZ.mode === 'stale' ? `Данные на ${hm(BZ.at)}, обновим при связи` : `Обновлено в ${hm(BZ.at)}`;
+    document.querySelectorAll('.av-row').forEach(row => {
+      const b = +row.dataset.b, info = row.querySelector('p span'), hrs = row.querySelector('.av-hrs');
+      row.classList.toggle('cur', b === st.banya);
+      row.hidden = !known; document.querySelector('.av-hint').hidden = !known;
+      if (!known) { hrs.replaceChildren(); return; }
+      const ds = dayState(b, st.date);
+      info.textContent = busyText(b, st.date); info.className = ds;
+      const ok = starts(b, st.date), fr = document.createDocumentFragment();
+      for (let h = 9; h <= 23; h++) {
+        const c = document.createElement('button'), past = h < dayFrom(st.date), taken = !past && !isFree(b, st.date, h, 1);
+        c.type = 'button'; c.textContent = h;
+        c.className = past ? 'past' : taken ? 'busy' : ok.includes(h) ? '' : 'tight';
+        c.disabled = !ok.includes(h);
+        const sel = b === st.banya && h >= st.start && h < st.start + st.hours && ok.includes(st.start);
+        if (sel) c.classList.add('sel');
+        c.setAttribute('aria-label', `${hm(h)}, ${past ? 'прошло' : taken ? 'занято' : ok.includes(h) ? 'свободно, выбрать начало' : 'мало времени до следующей брони'}`);
+        c.addEventListener('click', () => {
+          if (st.banya !== b) { st.banya = b; $$(b === 12 ? 'bk-b12' : 'bk-b8').checked = true; renderCal(); }
+          st.want = st.start = h; update();
+        });
+        fr.appendChild(c);
+      }
+      hrs.replaceChildren(fr);
+    });
+    if (!known && (BZ.mode === 'ok' || BZ.mode === 'stale' || BZ.mode === 'demo')) S.textContent = 'На эту дату время уточнит администратор';
+  }
+  function loadBusy(force) {
+    if (!BUSY_URL) return Promise.resolve();
+    if (BZ.p) return BZ.p;
+    if (!force && Date.now() - BZ.ts < 45000) return Promise.resolve();
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 12000);
+    BZ.p = fetch(BUSY_URL, { cache: 'no-store', signal: ac.signal, credentials: 'omit' }).then(r => r.json()).then(j => {
+      if (!j || j.ok !== true || !Array.isArray(j.busy)) throw 0;
+      fillBusy(j.busy); const n = new Date(); BZ.at = n.getHours() + n.getMinutes() / 60; BZ.mode = 'ok'; BZ.ts = Date.now();
+    }).catch(() => { BZ.mode = BZ.mode === 'ok' || BZ.mode === 'stale' ? 'stale' : 'fail'; BZ.ts = 0; })
+      .then(() => { clearTimeout(t); BZ.p = null; renderCal(); update(); });
+    return BZ.p;
+  }
+  BZ.ts = 0;
+  if (BZ.mode === 'demo') fillBusy(demoList());
+  if (BUSY_URL) {
+    let seen = false;
+    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) loadBusy(); }, { rootMargin: '900px 0px' }).observe($$('booking'));
+    setInterval(() => { if (seen && !document.hidden) loadBusy(true); }, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && seen) loadBusy(); });
+  }
+
   function renderCal() {
     const y = st.view.getFullYear(), m = st.view.getMonth();
     calTitle.textContent = MON[m] + ' ' + y;
@@ -2057,13 +2214,14 @@ else {
     for (let i = 0; i < lead; i++) { const g = document.createElement('span'); g.className = 'cal-gap'; frag.appendChild(g); }
     for (let d = 1; d <= days; d++) {
       const dt = new Date(y, m, d), k = kind(dt), b = document.createElement('button');
-      b.type = 'button'; b.className = 'cal-d ' + k + (+dt === +today ? ' today' : '');
+      const av = dayState(st.banya, dt);
+      b.type = 'button'; b.className = 'cal-d ' + k + (+dt === +today ? ' today' : '') + (av ? ' av-' + av : '');
       b.style.setProperty('--i', lead + d);
       b.disabled = dt < today || (+dt === +today && firstHour() > 23);
       b.setAttribute('aria-pressed', String(+dt === +st.date));
-      b.setAttribute('aria-label', `${d} ${MONG[m]}, ${TNAME[k]}, ${fmt(PRICE[st.banya][k])} в час`);
+      b.setAttribute('aria-label', `${d} ${MONG[m]}, ${TNAME[k]}, ${fmt(PRICE[st.banya][k])} в час${av ? ', ' + SAY[av] : ''}`);
       b.innerHTML = `<b>${d}</b><small><span class="pf">${PRICE[st.banya][k].toLocaleString('ru-RU')} ₽</span><span class="pc">${PRICE[st.banya][k]}₽</span></small>`;
-      b.addEventListener('click', () => { st.date = dt; const mh = minH(k); if (st.hours < mh) st.hours = mh; cal.querySelectorAll('[aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); update(); });
+      b.addEventListener('click', () => { st.date = dt; const mh = minH(k); if (st.hours < mh) st.hours = mh; st.want = st.want || 18; cal.querySelectorAll('[aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); update(); });
       frag.appendChild(b);
     }
     cal.replaceChildren(frag);
@@ -2111,16 +2269,21 @@ else {
   function update() {
     const mh = minH(kind(st.date)); if (st.hours < mh) st.hours = mh;
     const from = +st.date === +today ? firstHour() : 9;
-    for (const o of startSel.options) o.disabled = +o.value < from;
-    st.start = Math.min(23, Math.max(st.want || 18, from)); startSel.value = st.start;
+    const ok = starts(st.banya, st.date), full = has(st.date) && !ok.length;
+    for (const o of startSel.options) { o.disabled = +o.value < from || (!full && !ok.includes(+o.value)); o.textContent = pad(o.value) + ':00' + (+o.value >= from && has(st.date) && !ok.includes(+o.value) ? ' · занято' : ''); }
+    st.start = Math.min(23, Math.max(st.want || 18, from));
+    if (ok.length && !ok.includes(st.start)) st.start = ok.reduce((p, h) => Math.abs(h - st.start) < Math.abs(p - st.start) ? h : p);
+    startSel.value = st.start; startSel.disabled = full;
+    const top = full ? 12 : Math.min(12, maxHours(st.banya, st.date, st.start)); if (st.hours > top) st.hours = Math.max(mh, top);
     const c = calc();
     hoursOut.textContent = st.hours; guestsOut.textContent = st.guests;
-    $$('hMinus').disabled = st.hours <= mh; $$('hPlus').disabled = st.hours >= 12;
+    $$('hMinus').disabled = st.hours <= mh; $$('hPlus').disabled = st.hours >= top;
     $$('gMinus').disabled = st.guests <= 1;
-    $$('hoursHint').textContent = `минимум ${mh} ${mh === 2 ? 'часа' : 'часа'}` + (st.hours < 4 ? ' · с 4 часов дешевле' : ' · скидка 100 ₽/ч');
+    $$('hoursHint').textContent = `минимум ${mh} ${mh === 2 ? 'часа' : 'часа'}` + (top < 12 && st.hours >= top && !full ? ` · дальше занято` : st.hours < 4 ? ' · с 4 часов дешевле' : ' · скидка 100 ₽/ч');
     $$('guestHint').textContent = c.extraG ? `${c.extraG} сверх нормы · +100 ₽/ч за каждого` : `вместимость ${CAP[st.banya]} гостей`;
     $$('sumTitle').textContent = st.banya === 8 ? 'Баня на 8 человек' : 'Большая баня на 12 человек';
-    $$('sumWhen').textContent = when();
+    $$('sumWhen').textContent = full ? `${st.date.getDate()} ${MONG[st.date.getMonth()]}: эта баня занята, выберите другую дату или баню` : when();
+    $$('sumWhen').classList.toggle('no', full); st.full = full; renderAv();
     if (window.__wx) window.__wx(st.date, st.start);
     const L = [];
     L.push(`<li><span>${TNAME[c.k]}: ${fmt(c.rate)} × ${st.hours} ч</span><b>${fmt(c.base)}</b></li>`);
@@ -2159,6 +2322,13 @@ else {
     if (!name) { err.textContent = 'Укажите имя, чтобы мы знали, как к вам обращаться.'; $$('bk-name').focus(); return; }
     if (phone.length < 10) { err.textContent = 'Проверьте телефон: нужно 10–11 цифр.'; $$('bk-phone').focus(); return; }
     if (!$$('bk-agree').checked) { err.textContent = 'Отметьте согласие с правилами бронирования.'; return; }
+    const taken = () => st.full || !isFree(st.banya, st.date, st.start, st.hours);
+    if (taken()) { err.textContent = 'Это время занято. Выберите другое в календаре.'; return; }
+    if (BUSY_URL) {
+      const was = [st.banya, +st.date, st.start, st.hours].join();
+      await loadBusy(true);
+      if (taken() || was !== [st.banya, +st.date, st.start, st.hours].join()) { err.textContent = 'Это время только что заняли. Мы подобрали ближайшее: проверьте его и отправьте ещё раз.'; return; }
+    }
     err.textContent = '';
     const text = requestText();
     $$('bkText').textContent = text;
