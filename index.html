@@ -1017,7 +1017,7 @@ html.touch .vapor{--vs:250px}
 .av-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
 .av-top b{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:max(16px,calc(21*var(--u)))}
 .av-top span{font:500 12px var(--sans);color:rgba(243,231,213,.72)}
-.av-top span.demo{padding:5px 11px;border-radius:999px;background:rgba(227,160,74,.2);color:#ffd59a}
+.av-top span.snap{padding:5px 11px;border-radius:999px;background:rgba(227,160,74,.2);color:#ffd59a}
 .av-top span.fail,.av-top span.stale{color:#f0a48f}
 .av-row p{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline;margin:0 0 9px}
 .av-row p b{font:600 14px var(--sans)}
@@ -1029,8 +1029,9 @@ html.touch .vapor{--vs:250px}
 .av-hrs button:hover:not(:disabled){background:rgba(134,189,104,.42)}
 .av-hrs button.busy{border-color:rgba(208,85,60,.5);background:repeating-linear-gradient(135deg,rgba(208,85,60,.34) 0 5px,rgba(208,85,60,.14) 5px 10px);color:rgba(243,231,213,.6);text-decoration:line-through;cursor:not-allowed}
 .av-hrs button.tight{border-style:dashed;background:none;color:rgba(243,231,213,.55);cursor:not-allowed}
+.av-hrs button.half{letter-spacing:-.04em}.av-hrs sup{font-size:.62em;line-height:0;margin-left:1px}
 .av-hrs button.past{border-color:rgba(243,231,213,.12);background:none;color:rgba(243,231,213,.3);cursor:default}
-.av-hrs button.sel{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.av-hrs button.sel{text-decoration:none;background:var(--cream);border-color:var(--cream);color:var(--ink)}
 .av-hint{margin:0;font:500 12px/1.45 var(--sans);color:rgba(243,231,213,.62)}.av-hint[hidden]{display:none}
 .sum-when.no{color:#f09a84}
 @media (max-aspect-ratio:1/1){.av{padding:13px}.av-hrs{grid-template-columns:repeat(8,minmax(0,1fr))}.av-hrs button{min-height:42px}}
@@ -1542,8 +1543,8 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
           <fieldset class="bk-f">
             <legend>Баня</legend>
             <div class="seg" role="radiogroup" aria-label="Баня">
-              <label><input type="radio" name="banya" id="bk-b8" value="8" checked><span><b>Баня на 8</b><small>до 8 человек</small></span></label>
-              <label><input type="radio" name="banya" id="bk-b12" value="12"><span><b>Большая баня</b><small>до 12 человек</small></span></label>
+              <label><input type="radio" name="banya" id="bk-b8" value="8" checked><span><b>Баня на 8</b><small>3 бани, до 8 человек</small></span></label>
+              <label><input type="radio" name="banya" id="bk-b12" value="12"><span><b>Большая баня</b><small>2 бани, до 12 человек</small></span></label>
             </div>
           </fieldset>
           <div class="bk-f">
@@ -1558,9 +1559,9 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
             <div class="cal-legend av-legend" id="avLegend" hidden><span class="av-lg free">Свободно</span><span class="av-lg part">Есть время</span><span class="av-lg full">Занято</span></div>
             <div class="av" id="av" hidden aria-live="polite">
               <div class="av-top"><b id="avTitle"></b><span id="avState"></span></div>
-              <div class="av-row" data-b="8"><p><b>Баня на 8</b><span></span></p><div class="av-hrs"></div></div>
-              <div class="av-row" data-b="12"><p><b>Большая баня на 12</b><span></span></p><div class="av-hrs"></div></div>
-              <p class="av-hint">Нажмите на зелёный час, чтобы выбрать начало. Пунктир: до следующей брони мало времени.</p>
+              <div class="av-row" data-b="8"><p><b>Бани на 8</b><span></span></p><div class="av-hrs"></div></div>
+              <div class="av-row" data-b="12"><p><b>Большие бани на 12</b><span></span></p><div class="av-hrs"></div></div>
+              <p class="av-hint">Нажмите на зелёный час, чтобы выбрать начало. Пунктир: до следующей брони мало времени. Перерыв на уборку уже учтён.</p>
             </div>
           </div>
           <div class="bk-row">
@@ -1580,7 +1581,7 @@ html.touch .sc:hover .sc-ph img,html.touch .at:hover img{scale:1}
             </div>
           </div>
           <div class="bk-row tg">
-            <label class="tog"><input type="checkbox" id="bk-chan"><span class="sw" aria-hidden="true"></span><span><b>Добавить чан</b><small>2 500 ₽ за визит</small></span></label>
+            <label class="tog"><input type="checkbox" id="bk-chan"><span class="sw" aria-hidden="true"></span><span><b>Добавить чан</b><small id="chanHint">2 500 ₽ за визит</small></span></label>
             <label class="tog"><input type="checkbox" id="bk-bday"><span class="sw" aria-hidden="true"></span><span><b>День рождения</b><small>−150 ₽ за каждый час</small></span></label>
           </div>
         </div>
@@ -2094,73 +2095,62 @@ else {
   const kind = d => HOL.includes(pad(d.getMonth() + 1) + '-' + pad(d.getDate())) ? 'hd' : ([5, 6, 0].includes(d.getDay()) ? 'we' : 'wd');
   const minH = k => k === 'wd' ? 2 : 3;
   const $$ = id => document.getElementById(id);
-  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  /* the bathhouse clock: Tomsk, UTC+7, wherever the visitor is */
+  const tomsk = () => { const d = new Date(); return new Date(d.getTime() + (d.getTimezoneOffset() + 420) * 60000); };
+  const now = tomsk(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const st = { banya: 8, date: today, view: new Date(today.getFullYear(), today.getMonth(), 1), start: 18, hours: minH(kind(today)), guests: 6, chan: false, bday: false };
   const cal = $$('cal'), calTitle = $$('calTitle'), prev = $$('calPrev'), next = $$('calNext');
   const startSel = $$('bk-start'), hoursOut = $$('bk-hours'), guestsOut = $$('bk-guests');
-  for (let h = 9; h <= 23; h++) { const o = document.createElement('option'); o.value = h; o.textContent = pad(h) + ':00'; startSel.appendChild(o); }
+  for (let h = 9; h <= 23; h += .5) { const o = document.createElement('option'); o.value = h; startSel.appendChild(o); }
   startSel.value = st.start;
   /* never offer an hour that has already passed today */
-  const firstHour = () => Math.max(9, new Date().getHours() + 1);
+  const firstHour = () => Math.max(9, tomsk().getHours() + 1);
   if (firstHour() > st.start) { st.date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1); st.view = new Date(st.date.getFullYear(), st.date.getMonth(), 1); st.hours = minH(kind(st.date)); }
 
   /* ---- availability ----
-     BUSY_URL: link to the owner's Google table script (ends with /exec). While it is empty the calendar
-     shows made-up bookings marked as a demo; set BUSY_DEMO to false to hide availability completely. */
-  const BUSY_URL = '', BUSY_DEMO = true, HORIZON = 180;
-  const BZ = { mode: BUSY_URL ? 'load' : BUSY_DEMO ? 'demo' : 'off', map: {}, at: 0, p: null };
+     BUSY_URL: link to the owner's Google table script (ends with /exec). While it is empty the calendar shows
+     SNAP, a snapshot of the owner's table (broni/snimok.py); SHOW_SNAP = false hides availability completely.
+     Five baths: small 1, 2, 5 and big 3, 4; the hot tub stands by baths 2 and 3. GAP is the cleaning break. */
+  const BUSY_URL = '', SHOW_SNAP = true, HORIZON = 180, GAP = 1.5;
+  const UNITS = { 8: [1, 5, 2], 12: [4, 3] }, CHANU = { 8: 2, 12: 3 };
+  const SNAP = {"at":"2026-12-03T12:18:50Z","days":["2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08","2027-01-09","2027-01-10","2027-01-11","2027-01-12","2027-01-13","2027-01-14","2027-01-15","2027-01-16","2027-01-17","2027-01-18","2027-01-19","2027-01-20","2027-01-21","2027-01-22","2027-01-23","2027-01-24","2027-01-25","2027-01-26","2027-01-27","2027-01-28","2027-01-29","2027-01-30","2027-01-31"],"busy":[["2026-12-03",5,18,20],["2026-12-04",1,20,24],["2026-12-04",2,17,21],["2026-12-04",3,18,23],["2026-12-04",5,13,17],["2026-12-04",5,19,22],["2026-12-05",1,14,18],["2026-12-05",1,19,22],["2026-12-05",2,17,22],["2026-12-05",3,20,24],["2026-12-05",4,18,21],["2026-12-05",4,22,24],["2026-12-05",5,16,19],["2026-12-05",5,21.5,24],["2026-12-06",2,19,23],["2026-12-06",5,0,1],["2026-12-07",2,16,22],["2026-12-11",1,18,22],["2026-12-11",2,19,23],["2026-12-11",3,18,24],["2026-12-12",3,16,21],["2026-12-12",4,15,24],["2026-12-13",1,17,21],["2026-12-13",3,18,24],["2026-12-18",2,16,22],["2026-12-19",1,19,22],["2026-12-19",2,18,23],["2026-12-19",3,17,22],["2026-12-19",4,17,24],["2026-12-20",3,16,20],["2026-12-23",2,18,22],["2026-12-23",3,18.5,22.5],["2026-12-24",2,20,23],["2026-12-26",2,16,23],["2026-12-26",3,12,18],["2026-12-26",3,19.5,24],["2026-12-26",4,18,23],["2026-12-27",2,18,24],["2026-12-27",3,16,21],["2026-12-30",1,16,18],["2026-12-30",2,16,19],["2026-12-30",3,19,23],["2026-12-31",1,22.5,24],["2026-12-31",2,22.5,24],["2026-12-31",3,22.5,24],["2026-12-31",4,22.5,24],["2026-12-31",5,22.5,24],["2027-01-01",1,18,21],["2027-01-01",2,15,18],["2027-01-01",3,17,24],["2027-01-02",1,14,17],["2027-01-02",2,12,15],["2027-01-02",2,16,22],["2027-01-02",3,16,21],["2027-01-03",1,15,20],["2027-01-03",2,14,20],["2027-01-03",3,12,16],["2027-01-03",3,17,22],["2027-01-03",4,16,20],["2027-01-04",2,13,17],["2027-01-04",3,15,21],["2027-01-05",3,17,21],["2027-01-06",2,16,20],["2027-01-06",3,13,17],["2027-01-06",3,18,24]]}; // снимок
+  const BZ = { mode: BUSY_URL ? 'load' : SHOW_SNAP ? 'snap' : 'off', map: {}, days: new Set(), memo: {}, at: 0, p: null };
   const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-  function fillBusy(list) {
+  function fillBusy(list, days) {
     const m = {};
     for (const x of list) {
-      if (!x || !/^\d{4}-\d\d-\d\d$/.test(x.d) || !['8', '12'].includes(String(x.b)) || !(x.to > x.from)) continue;
-      const day = m[x.d] = m[x.d] || { 8: [], 12: [] };
-      day[x.b].push([+x.from, +x.to]);
+      if (!x || !/^\d{4}-\d\d-\d\d$/.test(x.d) || !(x.b >= 1 && x.b <= 5) || !(x.to > x.from)) continue;
+      const day = m[x.d] = m[x.d] || {};
+      (day[x.b] = day[x.b] || []).push([+x.from, +x.to]);
     }
-    for (const k in m) for (const b of [8, 12]) m[k][b].sort((a, c) => a[0] - c[0]);
-    BZ.map = m;
+    BZ.map = m; BZ.days = new Set(days); BZ.memo = {};
   }
-  function demoList() {
+  const has = d => (BZ.mode === 'snap' || BZ.mode === 'ok' || BZ.mode === 'stale') && d >= today && d <= plus(today, HORIZON - 1) && BZ.days.has(iso(d));
+  /* bookings of one bath for one evening: the night before, the day itself and the part after midnight */
+  function spans(u, d) {
+    const key = u + iso(d); if (BZ.memo[key]) return BZ.memo[key];
     const out = [];
-    for (let n = 0; n < 75; n++) {
-      const d = plus(today, n), k = kind(d), key = iso(d);
-      let seed = 0; for (const ch of key) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-      for (let i = 0; i < 4; i++) rnd();
-      for (const b of ['8', '12']) {
-        const busy = k === 'wd' ? .45 : .8;
-        if (k !== 'wd' && rnd() < .2) { out.push({ d: key, b, from: 9, to: 24 }); out.push({ d: iso(plus(d, 1)), b, from: 0, to: 2 }); continue; }
-        if (rnd() < busy * .6) { const a = 10 + Math.floor(rnd() * 3); out.push({ d: key, b, from: a, to: a + 2 + Math.floor(rnd() * 2) }); }
-        if (rnd() < busy) {
-          const a = 17 + Math.floor(rnd() * 4), e = a + 3 + Math.floor(rnd() * 2);
-          out.push({ d: key, b, from: a, to: Math.min(24, e) });
-          if (e > 24) out.push({ d: iso(plus(d, 1)), b, from: 0, to: e - 24 });
-        }
-      }
-    }
-    return out;
+    for (const n of [-1, 0, 1]) for (const x of ((BZ.map[iso(plus(d, n))] || {})[u] || [])) out.push([x[0] + n * 24, x[1] + n * 24]);
+    return BZ.memo[key] = out;
   }
-  const has = d => (BZ.mode === 'demo' || BZ.mode === 'ok' || BZ.mode === 'stale') && d >= today && d <= plus(today, HORIZON - 1);
-  /* bookings of one evening: own hours plus the part after midnight */
-  function spans(b, d) {
-    const own = (BZ.map[iso(d)] || { 8: [], 12: [] })[b], nx = (BZ.map[iso(plus(d, 1))] || { 8: [], 12: [] })[b];
-    const all = own.concat(nx.map(x => [x[0] + 24, x[1] + 24])).sort((a, c) => a[0] - c[0]), out = [];
-    for (const x of all) { const l = out[out.length - 1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else out.push([x[0], x[1]]); }
-    return out;
-  }
-  const isFree = (b, d, a, h) => !has(d) || !spans(b, d).some(x => x[0] < a + h && x[1] > a);
+  const unitFree = (u, d, a, h) => !spans(u, d).some(x => x[0] - GAP < a + h && x[1] + GAP > a);
+  const unitsFor = b => st.chan ? [CHANU[b]] : UNITS[b];
+  const freeUnits = (b, d, a, h) => has(d) ? unitsFor(b).filter(u => unitFree(u, d, a, h)) : [];
+  const isFree = (b, d, a, h) => !has(d) || freeUnits(b, d, a, h).length > 0;
   const dayFrom = d => +d === +today ? firstHour() : 9;
-  function starts(b, d) { const mh = minH(kind(d)), r = []; for (let h = dayFrom(d); h <= 23; h++) if (isFree(b, d, h, mh)) r.push(h); return r; }
+  function starts(b, d) { const mh = minH(kind(d)), r = []; for (let h = dayFrom(d); h <= 23; h += .5) if (isFree(b, d, h, mh)) r.push(h); return r; }
   function maxHours(b, d, a) { let h = 0; while (h < 12 && isFree(b, d, a, h + 1)) h++; return h; }
-  const dayState = (b, d) => !has(d) ? '' : !starts(b, d).length ? 'full' : spans(b, d).some(x => x[0] < 24 && x[1] > dayFrom(d)) ? 'part' : 'free';
+  const dayState = (b, d) => { if (!has(d)) return ''; const n = starts(b, d).length; return !n ? 'full' : n < (23 - dayFrom(d)) * 2 + 1 ? 'part' : 'free'; };
   const SAY = { free: 'свободно', part: 'есть свободное время', full: 'занято' };
   const hm = h => { const v = h % 24, w = Math.floor(v), mi = Math.round((v - w) * 60); return pad(w) + ':' + pad(mi); };
   function busyText(b, d) {
-    const a0 = dayFrom(d), l = spans(b, d).filter(x => x[0] < 24 && x[1] > a0);
-    if (dayState(b, d) === 'full') return l.length ? 'занята весь день' : 'на сегодня уже поздно';
-    if (!l.length) return 'свободна весь день';
-    return 'занята ' + l.map(x => hm(Math.max(x[0], 0)) + '–' + hm(x[1])).join(', ');
+    const ds = dayState(b, d), what = st.chan ? 'с чаном ' : '';
+    if (ds === 'full') return dayFrom(d) > 23 ? 'на сегодня уже поздно' : what + 'занято весь день';
+    if (ds === 'free') return what + 'свободно весь день';
+    const r = [];
+    for (const h of starts(b, d)) { const l = r[r.length - 1]; if (l && h - l[1] < .6) l[1] = h; else r.push([h, h]); }
+    return what + 'можно начать ' + r.map(x => x[0] === x[1] ? 'в ' + hm(x[0]) : hm(x[0]) + '–' + hm(x[1])).join(', ');
   }
   function renderAv() {
     const on = BZ.mode !== 'off', known = has(st.date);
@@ -2168,7 +2158,7 @@ else {
     if (!on) return;
     $$('avTitle').textContent = `${st.date.getDate()} ${MONG[st.date.getMonth()]}`;
     const S = $$('avState'); S.className = BZ.mode;
-    S.textContent = BZ.mode === 'demo' ? 'Демо: занятость для примера'
+    S.textContent = BZ.mode === 'snap' ? `По таблице броней на ${snapAt}`
       : BZ.mode === 'load' ? 'Проверяем свободное время…'
       : BZ.mode === 'fail' ? 'Занятость не загрузилась. Время уточнит администратор'
       : BZ.mode === 'stale' ? `Данные на ${hm(BZ.at)}, обновим при связи` : `Обновлено в ${hm(BZ.at)}`;
@@ -2179,24 +2169,26 @@ else {
       if (!known) { hrs.replaceChildren(); return; }
       const ds = dayState(b, st.date);
       info.textContent = busyText(b, st.date); info.className = ds;
+      if (b === st.banya && !st.chan && ds !== 'full') info.textContent += ` · на ${hm(st.start)} свободно ${freeUnits(b, st.date, st.start, st.hours).length} из ${UNITS[b].length}`;
       const ok = starts(b, st.date), fr = document.createDocumentFragment();
       for (let h = 9; h <= 23; h++) {
         const c = document.createElement('button'), past = h < dayFrom(st.date), taken = !past && !isFree(b, st.date, h, 1);
-        c.type = 'button'; c.textContent = h;
-        c.className = past ? 'past' : taken ? 'busy' : ok.includes(h) ? '' : 'tight';
-        c.disabled = !ok.includes(h);
-        const sel = b === st.banya && h >= st.start && h < st.start + st.hours && ok.includes(st.start);
+        const go = ok.includes(h) ? h : ok.includes(h + .5) ? h + .5 : 0;
+        c.type = 'button'; c.innerHTML = go > h ? `${h}<sup>30</sup>` : h;
+        c.className = past ? 'past' : go ? (go > h ? 'half' : '') : taken ? 'busy' : 'tight';
+        c.disabled = !go;
+        const sel = b === st.banya && h + 1 > st.start && h < st.start + st.hours && ok.includes(st.start);
         if (sel) c.classList.add('sel');
-        c.setAttribute('aria-label', `${hm(h)}, ${past ? 'прошло' : taken ? 'занято' : ok.includes(h) ? 'свободно, выбрать начало' : 'мало времени до следующей брони'}`);
+        c.setAttribute('aria-label', `${hm(go || h)}, ${past ? 'прошло' : go ? 'свободно, выбрать начало' : taken ? 'занято' : 'мало времени до следующей брони'}`);
         c.addEventListener('click', () => {
           if (st.banya !== b) { st.banya = b; $$(b === 12 ? 'bk-b12' : 'bk-b8').checked = true; renderCal(); }
-          st.want = st.start = h; update();
+          st.want = st.start = go; update();
         });
         fr.appendChild(c);
       }
       hrs.replaceChildren(fr);
     });
-    if (!known && (BZ.mode === 'ok' || BZ.mode === 'stale' || BZ.mode === 'demo')) S.textContent = 'На эту дату время уточнит администратор';
+    if (!known && (BZ.mode === 'ok' || BZ.mode === 'stale' || BZ.mode === 'snap')) S.textContent = 'На эту дату время уточнит администратор';
   }
   function loadBusy(force) {
     if (!BUSY_URL) return Promise.resolve();
@@ -2204,14 +2196,18 @@ else {
     if (!force && Date.now() - BZ.ts < 45000) return Promise.resolve();
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), 12000);
     BZ.p = fetch(BUSY_URL, { cache: 'no-store', signal: ac.signal, credentials: 'omit' }).then(r => r.json()).then(j => {
-      if (!j || j.ok !== true || !Array.isArray(j.busy)) throw 0;
-      fillBusy(j.busy); const n = new Date(); BZ.at = n.getHours() + n.getMinutes() / 60; BZ.mode = 'ok'; BZ.ts = Date.now();
+      if (!j || j.ok !== true || !Array.isArray(j.busy) || !Array.isArray(j.days)) throw 0;
+      fillBusy(j.busy, j.days); const n = new Date(); BZ.at = n.getHours() + n.getMinutes() / 60; BZ.mode = 'ok'; BZ.ts = Date.now();
     }).catch(() => { BZ.mode = BZ.mode === 'ok' || BZ.mode === 'stale' ? 'stale' : 'fail'; BZ.ts = 0; })
       .then(() => { clearTimeout(t); BZ.p = null; renderCal(); update(); });
     return BZ.p;
   }
   BZ.ts = 0;
-  if (BZ.mode === 'demo') fillBusy(demoList());
+  let snapAt = '';
+  if (BZ.mode === 'snap') {
+    fillBusy(SNAP.busy.map(x => ({ d: x[0], b: x[1], from: x[2], to: x[3] })), SNAP.days);
+    const d = new Date(SNAP.at); snapAt = `${d.getDate()} ${MONG[d.getMonth()]}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
   if (BUSY_URL) {
     let seen = false;
     new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) loadBusy(); }, { rootMargin: '900px 0px' }).observe($$('booking'));
@@ -2250,7 +2246,7 @@ else {
   $$('hPlus').addEventListener('click', () => { st.hours = Math.min(12, st.hours + 1); update(); });
   $$('gMinus').addEventListener('click', () => { st.guests = Math.max(1, st.guests - 1); update(); });
   $$('gPlus').addEventListener('click', () => { st.guests = Math.min(40, st.guests + 1); update(); });
-  $$('bk-chan').addEventListener('change', e => { st.chan = e.target.checked; update(); });
+  $$('bk-chan').addEventListener('change', e => { const was = st.start; st.chan = e.target.checked; renderCal(); update(); if (st.chan && !st.full && st.start !== was) $$('chanHint').textContent = `чан свободен с ${hm(st.start)}, начало изменено`; });
   $$('bk-bday').addEventListener('change', e => { st.bday = e.target.checked; update(); });
   document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
     const v = a.dataset.pick;
@@ -2270,7 +2266,7 @@ else {
   }
   const when = () => {
     const d = st.date, end = st.start + st.hours;
-    return `${DOW[d.getDay()]}, ${d.getDate()} ${MONG[d.getMonth()]} · ${pad(st.start)}:00–${pad(end % 24)}:00${end > 24 ? ' (след. дня)' : ''}`;
+    return `${DOW[d.getDay()]}, ${d.getDate()} ${MONG[d.getMonth()]} · ${hm(st.start)}–${hm(end)}${end > 24 ? ' (след. дня)' : ''}`;
   };
   let shown = 0, tween = null;
   function animateTotal(to) {
@@ -2283,7 +2279,7 @@ else {
     const mh = minH(kind(st.date)); if (st.hours < mh) st.hours = mh;
     const from = +st.date === +today ? firstHour() : 9;
     const ok = starts(st.banya, st.date), full = has(st.date) && !ok.length;
-    for (const o of startSel.options) { o.disabled = +o.value < from || (!full && !ok.includes(+o.value)); o.textContent = pad(o.value) + ':00' + (+o.value >= from && has(st.date) && !ok.includes(+o.value) ? ' · занято' : ''); }
+    for (const o of startSel.options) { o.disabled = +o.value < from || (!full && !ok.includes(+o.value)); o.textContent = hm(+o.value) + (+o.value >= from && has(st.date) && !ok.includes(+o.value) ? ' · занято' : ''); }
     st.start = Math.min(23, Math.max(st.want || 18, from));
     if (ok.length && !ok.includes(st.start)) st.start = ok.reduce((p, h) => Math.abs(h - st.start) < Math.abs(p - st.start) ? h : p);
     startSel.value = st.start; startSel.disabled = full;
@@ -2295,9 +2291,11 @@ else {
     $$('hoursHint').textContent = `минимум ${mh} ${mh === 2 ? 'часа' : 'часа'}` + (top < 12 && st.hours >= top && !full ? ` · дальше занято` : st.hours < 4 ? ' · с 4 часов дешевле' : ' · скидка 100 ₽/ч');
     $$('guestHint').textContent = c.extraG ? `${c.extraG} сверх нормы · +100 ₽/ч за каждого` : `вместимость ${CAP[st.banya]} гостей`;
     $$('sumTitle').textContent = st.banya === 8 ? 'Баня на 8 человек' : 'Большая баня на 12 человек';
-    $$('sumWhen').textContent = full ? `${st.date.getDate()} ${MONG[st.date.getMonth()]}: эта баня занята, выберите другую дату или баню` : when();
+    $$('sumWhen').textContent = full ? `${st.date.getDate()} ${MONG[st.date.getMonth()]}: ${st.chan ? 'чан здесь занят, выберите другую дату или баню' : 'всё занято, выберите другую дату или баню'}` : when();
     $$('sumWhen').classList.toggle('no', full); st.full = full; renderAv();
-    if (window.__wx) window.__wx(st.date, st.start);
+    if (window.__wx) window.__wx(st.date, Math.floor(st.start));
+    const chanBusy = has(st.date) && !unitFree(CHANU[st.banya], st.date, st.start, st.hours);
+    $$('chanHint').textContent = st.chan && full ? 'в этот день занят' : !st.chan && chanBusy ? `на ${hm(st.start)} занят` : '2 500 ₽ за визит';
     const L = [];
     L.push(`<li><span>${TNAME[c.k]}: ${fmt(c.rate)} × ${st.hours} ч</span><b>${fmt(c.base)}</b></li>`);
     if (c.disc) {
@@ -2319,6 +2317,7 @@ else {
       'Заявка на бронь — «Жар да Пар»',
       `Баня: ${st.banya === 8 ? 'на 8 человек' : 'большая, на 12 человек'}`,
       `Когда: ${when()} (${st.hours} ч, ${TNAME[c.k]})`,
+      has(st.date) ? `Свободны по таблице: № ${freeUnits(st.banya, st.date, st.start, st.hours).sort().join(', ')}` : '',
       `Гостей: ${st.guests}`,
       `Чан: ${st.chan ? 'да, 2 500 ₽' : 'нет'}`,
       c.disc ? `Скидка: −${c.disc} ₽/ч (${c.db >= c.d4 ? 'именинникам' : 'за 4 часа'})` : 'Скидка: нет',
