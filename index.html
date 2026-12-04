@@ -799,7 +799,7 @@ html.touch .atmo-bar{display:none}
       <a href="#gift">Сертификат</a>
       <a href="#booking">Бронь</a>
     </nav>
-    <button class="snd" id="sndBtn" type="button" aria-pressed="false" aria-label="Включить музыку и звуки бани"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-l">Звук</span></button>
+    <button class="snd" id="sndBtn" type="button" aria-pressed="false" aria-label="Включить музыку"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-l">Звук</span></button>
     <button class="dn" id="dnBtn" type="button" aria-label="Переключить день и ночь"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z"/></svg></button>
     <button class="menu" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnu"></button>
   </header>
@@ -1034,7 +1034,7 @@ html.touch .atmo-bar{display:none}
         <video id="glVid" muted loop playsinline preload="none" poster="media/parnaya-wide-poster.webp" tabindex="-1" aria-hidden="true"></video>
         <canvas id="glFog" aria-hidden="true"></canvas>
         <p class="gl-hint" aria-hidden="true">Протрите стекло</p>
-        <button type="button" class="gl-go" id="glGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg><span>Смотреть видео<small>на весь экран и со звуком</small></span></button>
+        <button type="button" class="gl-go" id="glGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg><span>Смотреть видео<small>на весь экран</small></span></button>
       </div>
     </div>
   </section>
@@ -2043,52 +2043,29 @@ const VAPOR = (() => {
 
 /* ============ WOW: sound ============ */
 const SND = (() => {
-  let ctx = null, master = null, forest = null, noise = null, crackT = 0, on = false;
+  // only the client's track: no crackle, hiss or other sounds
+  let ctx = null, master = null, track = null, on = false;
   const btn = $('#sndBtn');
-  const night = () => document.documentElement.dataset.time === 'night';
   function build() {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-    noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-    const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    forest = new Audio('media/music.mp3'); forest.loop = true; // background track: rivoices — partways (loop-ready, −16 LUFS)
-    const fs = ctx.createMediaElementSource(forest), fg = ctx.createGain(); fg.gain.value = .5; fs.connect(fg).connect(master);
-    const bed = ctx.createBufferSource(); bed.buffer = noise; bed.loop = true;
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380;
-    const bg = ctx.createGain(); bg.gain.value = .045; bed.connect(lp).connect(bg).connect(master); bed.start();
-  }
-  function crack() {
-    if (!on) return;
-    const t = ctx.currentTime, src = ctx.createBufferSource(); src.buffer = noise;
-    const hp = ctx.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 1200 + Math.random() * 3200; hp.Q.value = .8;
-    const g = ctx.createGain(), a = .08 + Math.random() * .35, len = .006 + Math.random() * .03;
-    g.gain.setValueAtTime(a, t); g.gain.exponentialRampToValueAtTime(.0005, t + len);
-    src.connect(hp).connect(g).connect(master); src.start(t, Math.random() * 1.8, len + .02);
-    crackT = setTimeout(crack, 40 + Math.random() * (Math.random() < .2 ? 900 : 260));
-  }
-  function hiss(k = 1) {
-    if (!on) return;
-    const t = ctx.currentTime, src = ctx.createBufferSource(); src.buffer = noise;
-    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .6;
-    bp.frequency.setValueAtTime(5200, t); bp.frequency.exponentialRampToValueAtTime(2200, t + 1.6);
-    const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.32 * k, t + .05); g.gain.exponentialRampToValueAtTime(.0008, t + 1.7);
-    src.connect(bp).connect(g).connect(master); src.start(t, Math.random() * .2, 1.8);
+    track = new Audio('media/music.mp3'); track.loop = true; // rivoices — partways (loop-ready, −16 LUFS)
+    const src = ctx.createMediaElementSource(track), g = ctx.createGain(); g.gain.value = .5; src.connect(g).connect(master);
   }
   function set(v) {
     on = v; btn.setAttribute('aria-pressed', String(v));
-    btn.setAttribute('aria-label', v ? 'Выключить звуки' : 'Включить музыку и звуки бани');
+    btn.setAttribute('aria-label', v ? 'Выключить музыку' : 'Включить музыку');
     if (v) {
       if (!ctx) build();
-      ctx.resume(); forest.play().catch(() => {});
+      ctx.resume(); track.play().catch(() => {});
       master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.9, ctx.currentTime, .5);
-      clearTimeout(crackT); crack(); setTimeout(() => hiss(.8), 400);
     } else if (ctx) {
-      master.gain.setTargetAtTime(0, ctx.currentTime, .2); clearTimeout(crackT);
-      setTimeout(() => { if (!on) forest.pause(); }, 900);
+      master.gain.setTargetAtTime(0, ctx.currentTime, .2);
+      setTimeout(() => { if (!on) track.pause(); }, 900);
     }
   }
   btn.addEventListener('click', () => set(!on));
-  return { hiss, duck(v) { if (ctx && on) master.gain.setTargetAtTime(v ? 0 : .9, ctx.currentTime, .2); }, swap() { if (forest) { const was = on; if (was && forest.paused) forest.play().catch(() => {}); } } };
+  return {};
 })();
 
 /* ============ WOW: steam puff on click ============ */
@@ -2106,7 +2083,6 @@ const PUFF = (() => {
       const a = -Math.PI / 2 + (Math.random() - .5) * 1.6, sp = 40 + Math.random() * 120;
       P.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30, s0: 24 + Math.random() * 30, s1: 140 + Math.random() * 120, life: 1.8 + Math.random() * 1.3, age: 0, al: .22 + Math.random() * .2 });
     }
-    SND.hiss(1);
   }
   document.addEventListener('click', e => {
     if (e.target.closest('a,button,input,select,textarea,label,summary,.pano,.cal,.mnu,.nav,.cert,.glass,.cine')) return;
@@ -2214,14 +2190,14 @@ const PUFF = (() => {
     bw0 = w; bh0 = h; if (F && F !== pick()) load(); else paint();
   }).observe(box);
 
-  /* full screen with sound: the window opens up */
+  /* full screen, muted (the only sound on the site is the background track): the window opens up */
   function resume() { const r = cv.play(); if (r && r.catch) r.catch(() => cine.classList.add('paused')); }
   function replay() { end.classList.remove('show'); cine.classList.remove('paused'); bar.style.transform = 'scaleX(0)'; try { cv.currentTime = 0; } catch (e) {} resume(); }
   function open() {
     const r = box.getBoundingClientRect();
     cine.hidden = false; const f = F || pick(); if (cv.getAttribute('src') !== f.src) cv.src = f.src;
-    cv.muted = false; replay(); v.pause(); v._on = undefined;
-    if (lenis) lenis.stop(); ROOT.classList.add('lock'); SND.duck(true);
+    cv.muted = true; replay(); v.pause(); v._on = undefined;
+    if (lenis) lenis.stop(); ROOT.classList.add('lock');
     if (!RM && cine.animate) cine.animate([{ clipPath: `inset(${Math.max(0, r.top)}px 0px ${Math.max(0, innerHeight - r.bottom)}px 0px)` }, { clipPath: 'inset(0px 0px 0px 0px)' }], { duration: 700, easing: 'cubic-bezier(.7,0,.2,1)' });
     cine.classList.remove('go'); void cine.offsetWidth; cine.classList.add('go');
     $('#cineX').focus({ preventScroll: true });
@@ -2229,7 +2205,7 @@ const PUFF = (() => {
   function close(back) {
     if (cine.hidden) return;
     cv.pause(); cine.hidden = true; end.classList.remove('show');
-    ROOT.classList.remove('lock'); if (lenis && introDone) lenis.start(); SND.duck(false);
+    ROOT.classList.remove('lock'); if (lenis && introDone) lenis.start();
     if (visible) play(v, true);
     if (back) go.focus({ preventScroll: true });
   }
@@ -2262,7 +2238,7 @@ const PUFF = (() => {
   }
   const apply = () => { if (mode === 'night') build(); ROOT.dataset.time = mode; };
   apply();
-  $('#dnBtn').addEventListener('click', () => { mode = mode === 'night' ? 'day' : 'night'; apply(); try { localStorage.setItem('zdp-time', mode); } catch (e) {} SND.swap(); });
+  $('#dnBtn').addEventListener('click', () => { mode = mode === 'night' ? 'day' : 'night'; apply(); try { localStorage.setItem('zdp-time', mode); } catch (e) {} });
 })();
 
 /* ============ WOW: atmosphere strip (pinned on desktop, native swipe on touch) ============ */
