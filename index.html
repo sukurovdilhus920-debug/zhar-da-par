@@ -114,23 +114,14 @@ html.js #stage:not(.seen) .vmedia{scale:1.06}
 .logo-shield{width:auto;height:calc(55*var(--u));min-height:36px;flex:none;overflow:visible}
 .links{left:50%;transform:translateX(-50%);top:0;height:100%;display:flex;align-items:center;gap:calc(36*var(--u));font-weight:500;font-size:max(14px,calc(15*var(--u)));white-space:nowrap}
 .links a{padding:12px 0;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.5em;transition:text-decoration-color .2s}
-.menu,.snd{top:calc(50% - 22px);width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer;border-radius:var(--r)}
+.menu{top:calc(50% - 22px);width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer;border-radius:var(--r)}
 .menu{right:calc(28*var(--u))}
 .menu::before,.menu::after{content:"";position:absolute;left:8px;right:8px;height:2px;background:currentColor;transition:transform .35s var(--ease)}
 .menu::before{top:15px}
 .menu::after{top:27px}
 .nav.open .menu::before{transform:translateY(6px) rotate(45deg)}
 .nav.open .menu::after{transform:translateY(-6px) rotate(-45deg)}
-.snd{right:calc(28*var(--u) + 52px);width:auto;padding:0 12px;display:flex;align-items:center;gap:8px;font:500 max(14px,calc(15*var(--u))) var(--sans)}
-.snd[aria-pressed="true"]{color:var(--amber)}
-.eq{display:flex;align-items:flex-end;gap:2px;height:14px}
-.eq i{width:2px;height:100%;background:currentColor;transform-origin:bottom;transform:scaleY(.3)}
-.snd[aria-pressed="true"] .eq i{animation:eqb .9s ease-in-out infinite alternate}
-.snd[aria-pressed="true"] .eq i:nth-child(2){animation-delay:-.3s}
-.snd[aria-pressed="true"] .eq i:nth-child(3){animation-delay:-.6s}
-.snd[aria-pressed="true"] .eq i:nth-child(4){animation-delay:-.15s}
-@keyframes eqb{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
-@media (hover:hover){ .links a:hover{text-decoration-color:currentColor} .menu:hover,.snd:hover{color:var(--amber)} }
+@media (hover:hover){ .links a:hover{text-decoration-color:currentColor} .menu:hover{color:var(--amber)} }
 @media (min-aspect-ratio:1/1) and (max-width:1280px){ .links{display:none} }
 
 /* first screen */
@@ -176,8 +167,7 @@ html.js #stage.pre .side{opacity:0}
   .links{display:none}
   .logo{left:calc(20*var(--u));gap:8px;font-size:max(16px,calc(19*var(--u)))}
   .logo-shield{height:calc(45*var(--u))}
-  .menu{right:12px}.snd{right:56px;width:44px;justify-content:center;padding:0}
-  .snd-l{display:none}
+  .menu{right:12px}
   .tblock{width:calc(100% - 40*var(--u));text-align:center}
   .tblock h1,.tblock .h1{font-size:calc(56*var(--u))}
   .tblock p{width:calc(330*var(--u));max-width:100%;margin:calc(12*var(--u)) auto 0;font-size:max(16px,calc(16*var(--u)));line-height:1.45}
@@ -773,7 +763,6 @@ html.touch .atmo-bar{display:none}
       <a href="#gift">Сертификат</a>
       <a href="#booking">Бронь</a>
     </nav>
-    <button class="snd" id="sndBtn" type="button" aria-pressed="false" aria-label="Включить музыку"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-l">Звук</span></button>
     <button class="menu" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnu"></button>
   </header>
 <div class="mnu" id="mnu" aria-hidden="true">
@@ -1989,32 +1978,6 @@ const VAPOR = (() => {
 })();
 
 
-/* ============ WOW: sound ============ */
-const SND = (() => {
-  // only the client's track: no crackle, hiss or other sounds
-  let ctx = null, master = null, track = null, on = false;
-  const btn = $('#sndBtn');
-  function build() {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-    track = new Audio('media/music.mp3'); track.loop = true; // rivoices — partways (loop-ready, −16 LUFS)
-    const src = ctx.createMediaElementSource(track), g = ctx.createGain(); g.gain.value = .5; src.connect(g).connect(master);
-  }
-  function set(v) {
-    on = v; btn.setAttribute('aria-pressed', String(v));
-    btn.setAttribute('aria-label', v ? 'Выключить музыку' : 'Включить музыку');
-    if (v) {
-      if (!ctx) build();
-      ctx.resume(); track.play().catch(() => {});
-      master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.9, ctx.currentTime, .5);
-    } else if (ctx) {
-      master.gain.setTargetAtTime(0, ctx.currentTime, .2);
-      setTimeout(() => { if (!on) track.pause(); }, 900);
-    }
-  }
-  btn.addEventListener('click', () => set(!on));
-  return {};
-})();
 
 /* ============ WOW: steam puff on click ============ */
 const PUFF = (() => {
