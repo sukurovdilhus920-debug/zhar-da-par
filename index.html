@@ -69,7 +69,7 @@ a{color:inherit;text-decoration:none}
 /* buttons and links */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;box-sizing:border-box;padding:12px 28px;border:0;border-radius:var(--r);background:var(--red);color:var(--snow);
   font:600 16px/1.25 var(--sans);text-align:center;text-shadow:none;cursor:pointer;transition:background-color .2s,scale .16s}
-.btn:active,.gl-go:active{scale:.97}
+.btn:active{scale:.97}
 .btn.line{background:none;color:var(--cream);box-shadow:inset 0 0 0 1px var(--line2)}
 .tlink,.link{font:500 16px/1.4 var(--sans);color:var(--cream);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--line2);text-underline-offset:.35em;transition:color .2s,text-decoration-color .2s}
 .link{background:none;border:0;padding:12px 4px;min-height:44px;cursor:pointer}
@@ -114,19 +114,14 @@ html.js #stage:not(.seen) .vmedia{scale:1.06}
 .logo-shield{width:auto;height:calc(55*var(--u));min-height:36px;flex:none;overflow:visible}
 .links{left:50%;transform:translateX(-50%);top:0;height:100%;display:flex;align-items:center;gap:calc(36*var(--u));font-weight:500;font-size:max(14px,calc(15*var(--u)));white-space:nowrap}
 .links a{padding:12px 0;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.5em;transition:text-decoration-color .2s}
-.menu,.snd,.dn{top:calc(50% - 22px);width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer;border-radius:var(--r)}
+.menu,.snd{top:calc(50% - 22px);width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer;border-radius:var(--r)}
 .menu{right:calc(28*var(--u))}
 .menu::before,.menu::after{content:"";position:absolute;left:8px;right:8px;height:2px;background:currentColor;transition:transform .35s var(--ease)}
 .menu::before{top:15px}
 .menu::after{top:27px}
 .nav.open .menu::before{transform:translateY(6px) rotate(45deg)}
 .nav.open .menu::after{transform:translateY(-6px) rotate(-45deg)}
-.dn{right:calc(28*var(--u) + 52px)}
-.dn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;grid-area:1/1;transition:opacity .4s,transform .6s}
-.dn .moon{opacity:0;transform:rotate(-60deg) scale(.6)}
-html[data-time="night"] .dn .sun{opacity:0;transform:rotate(60deg) scale(.6)}
-html[data-time="night"] .dn .moon{opacity:1;transform:none}
-.snd{right:calc(28*var(--u) + 104px);width:auto;padding:0 12px;display:flex;align-items:center;gap:8px;font:500 max(14px,calc(15*var(--u))) var(--sans)}
+.snd{right:calc(28*var(--u) + 52px);width:auto;padding:0 12px;display:flex;align-items:center;gap:8px;font:500 max(14px,calc(15*var(--u))) var(--sans)}
 .snd[aria-pressed="true"]{color:var(--amber)}
 .eq{display:flex;align-items:flex-end;gap:2px;height:14px}
 .eq i{width:2px;height:100%;background:currentColor;transform-origin:bottom;transform:scaleY(.3)}
@@ -135,18 +130,21 @@ html[data-time="night"] .dn .moon{opacity:1;transform:none}
 .snd[aria-pressed="true"] .eq i:nth-child(3){animation-delay:-.6s}
 .snd[aria-pressed="true"] .eq i:nth-child(4){animation-delay:-.15s}
 @keyframes eqb{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
-@media (hover:hover){ .links a:hover{text-decoration-color:currentColor} .menu:hover,.snd:hover,.dn:hover{color:var(--amber)} }
+@media (hover:hover){ .links a:hover{text-decoration-color:currentColor} .menu:hover,.snd:hover{color:var(--amber)} }
 @media (min-aspect-ratio:1/1) and (max-width:1280px){ .links{display:none} }
 
 /* first screen */
 .side{color:var(--cream);z-index:11}
 html.js #stage.pre .side{opacity:0}
 #hv,.side,.tlive,.panel,.ptitle,.pcopy,.pdisc,.tcard,.tile{will-change:transform}
-.note{left:calc(32*var(--u));bottom:calc(44.4% + 184*var(--u));width:22%;text-shadow:var(--ts);text-wrap:balance}
+.note{left:calc(32*var(--u));bottom:calc(44.4% + 184*var(--u));width:max(22%,250px);text-shadow:var(--ts);text-wrap:balance}
 .note p{margin:0;font-family:var(--text);font-style:italic;font-size:max(16px,calc(18*var(--u)));line-height:1.4}
-.award{left:calc(32*var(--u));width:22%;bottom:calc(44.4% + 28*var(--u));text-shadow:var(--ts)}
+.award{left:calc(32*var(--u));width:max(22%,250px);bottom:calc(44.4% + 28*var(--u));text-shadow:var(--ts)}
 .award .rates li{font-size:max(15px,calc(17*var(--u)))}
-.pcard{left:calc(32*var(--u));top:55.6%;width:22%;height:31.8%;margin:0;border-radius:var(--r);overflow:hidden;background:var(--ph);color:var(--cream)}
+.award{container:award/inline-size}
+/* narrow box (phones): the price goes under the name instead of a dotted leader */
+@container award (max-width:240px){ .award .rates li{display:grid;gap:1px} .award .rates .dots{display:none} }
+.pcard{left:calc(32*var(--u));top:55.6%;width:max(22%,250px);height:31.8%;margin:0;border-radius:var(--r);overflow:hidden;background:var(--ph);color:var(--cream)}
 .shot{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
 .shot.on{opacity:1;animation:kb 2.1s linear both}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
@@ -178,7 +176,7 @@ html.js #stage.pre .side{opacity:0}
   .links{display:none}
   .logo{left:calc(20*var(--u));gap:8px;font-size:max(16px,calc(19*var(--u)))}
   .logo-shield{height:calc(45*var(--u))}
-  .menu{right:12px}.dn{right:56px}.snd{right:100px;width:44px;justify-content:center;padding:0}
+  .menu{right:12px}.snd{right:56px;width:44px;justify-content:center;padding:0}
   .snd-l{display:none}
   .tblock{width:calc(100% - 40*var(--u));text-align:center}
   .tblock h1,.tblock .h1{font-size:calc(56*var(--u))}
@@ -408,39 +406,6 @@ img{max-width:100%}
 .atmo-bar{margin:0 var(--pad);height:2px;background:var(--line);overflow:hidden}
 .atmo-bar span{display:block;height:100%;background:var(--amber);transform-origin:left;transform:scaleX(0)}
 
-/* steamed-up window */
-.after > .vids{padding-inline:0;padding-bottom:0}
-.vids-head{padding-inline:var(--pad);margin-bottom:calc(48*var(--u));display:grid;grid-template-columns:1fr 1fr;gap:calc(40*var(--u));align-items:end}
-.gl-frame{--w1:#8a5730;--w2:#3a2113;--w3:#734724;--w4:#2f1b10;padding:8px 0;background:linear-gradient(135deg,var(--w1),var(--w2) 42%,var(--w3) 72%,var(--w4))}
-.glass{position:relative;height:calc(100vh - var(--nav) - 16px);height:calc(100svh - var(--nav) - 16px);min-height:420px;overflow:hidden;background:var(--ph);isolation:isolate}
-.glass video,.glass canvas{position:absolute;inset:0;width:100%;height:100%}
-.glass video{object-fit:cover}
-.glass canvas{opacity:.96;touch-action:pan-y;cursor:crosshair}
-.glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,var(--veil))}
-.gl-hint{position:absolute;left:var(--pad);top:24px;z-index:2;margin:0;font:italic 400 max(18px,calc(24*var(--u)))/1.3 var(--text);color:var(--ink);pointer-events:none;transition:opacity .6s}
-.glass.used .gl-hint{opacity:0}
-.gl-go{position:absolute;left:var(--pad);bottom:32px;z-index:2;display:flex;align-items:center;gap:16px;min-height:64px;padding:12px 28px 12px 20px;border:0;border-radius:var(--r);background:var(--red);color:var(--snow);cursor:pointer;text-align:left;font:600 17px/1.25 var(--sans);transition:background-color .2s,scale .16s}
-.gl-go svg{width:28px;height:28px;fill:currentColor}
-.gl-go small{display:block;font:400 15px/1.35 var(--sans);color:var(--t2)}
-@media (hover:hover){ .gl-go:hover{background:var(--red-hi)} }
-.cine{position:fixed;inset:0;z-index:90;background:var(--dark);display:flex;align-items:center;justify-content:center;overscroll-behavior:contain;touch-action:none}
-.cine video{width:100%;height:100%;object-fit:contain;cursor:pointer}
-.cine-x{position:absolute;z-index:4;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:48px;height:48px;border:0;border-radius:var(--r);background:var(--veil2);color:var(--cream);display:grid;place-items:center;cursor:pointer}
-.cine-x svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.cine-bar{position:absolute;z-index:3;left:16px;right:16px;bottom:max(12px,env(safe-area-inset-bottom,0px));height:4px;background:var(--line);overflow:hidden}
-.cine-bar i{position:absolute;inset:0;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s linear}
-.cine-pp{position:absolute;z-index:3;left:50%;top:50%;translate:-50% -50%;width:84px;height:84px;border-radius:var(--r);background:var(--red);display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s}
-.cine-pp svg{width:36px;height:36px;fill:var(--snow)}
-.cine.paused .cine-pp{opacity:1}
-.cine-steam{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.cine-steam i{position:absolute;left:50%;top:60%;width:90vmax;height:90vmax;margin:-45vmax;border-radius:50%;background:var(--haze);opacity:0}
-.cine.go .cine-steam i{animation:cst 1.8s cubic-bezier(.2,.6,.3,1) both}
-.cine.go .cine-steam i:nth-child(2){animation-delay:.12s;left:20%}
-.cine.go .cine-steam i:nth-child(3){animation-delay:.22s;left:82%;top:45%}
-@keyframes cst{0%{opacity:0;transform:scale(.35)}25%{opacity:.9}100%{opacity:0;transform:scale(1.7) translateY(-14%)}}
-.cine-end{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--veil2);color:var(--cream);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
-.cine-end.show{opacity:1;visibility:visible}
-.cine-end p{margin:0;font-family:var(--disp);text-transform:var(--dtt);font-size:clamp(32px,7vw,64px)}
 
 /* look around */
 .in-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:calc(32*var(--u))}
@@ -707,7 +672,7 @@ html.touch .atmo-bar{display:none}
   .after > *{padding-block:calc(64*var(--u))}
   .h2{font-size:calc(29*var(--u))}
   .h3{font-size:calc(22*var(--u))}
-  .svc-head,.vids-head,.book-head{grid-template-columns:1fr;gap:24px;margin-bottom:40px}
+  .svc-head,.book-head{grid-template-columns:1fr;gap:24px;margin-bottom:40px}
   .bath,.bath.chan{display:block;height:auto}
   .bath.b12,.bath.chan{margin-top:56px}
   .bath .ph-in,.bath.b8 .ph-in,.bath.b12 .ph-in,.bath.chan .ph-in{position:relative;inset:auto;height:auto;aspect-ratio:4/5}
@@ -741,8 +706,6 @@ html.touch .atmo-bar{display:none}
   .at-w .at-ph{width:82vw;height:38vh}
   .at-t .at-ph{width:62vw;height:46vh}
   .at-n .at-ph{width:56vw;height:34vh}
-  .glass{height:calc(100vh - 84px);height:calc(100svh - 84px)}
-  .gl-go{left:20px;right:20px;bottom:20px;justify-content:center}
   .pano{height:62vh}
   .visit-in{grid-template-columns:minmax(0,1fr);gap:40px}
   .visit-side{position:relative;top:0}
@@ -792,7 +755,7 @@ html.touch .atmo-bar{display:none}
   .rl{grid-template-columns:calc(168*var(--u)) 1fr}
 }
 
-@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} html.js [data-rv]{opacity:1;transform:none} .cine-steam{display:none} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} html.js [data-rv]{opacity:1;transform:none} }
 </style>
 <noscript><style>#stage.pre .side{opacity:1}#stage .vid{opacity:1}</style></noscript>
 </head>
@@ -811,12 +774,11 @@ html.touch .atmo-bar{display:none}
       <a href="#booking">Бронь</a>
     </nav>
     <button class="snd" id="sndBtn" type="button" aria-pressed="false" aria-label="Включить музыку"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-l">Звук</span></button>
-    <button class="dn" id="dnBtn" type="button" aria-label="Переключить день и ночь"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z"/></svg></button>
     <button class="menu" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnu"></button>
   </header>
 <div class="mnu" id="mnu" aria-hidden="true">
   <nav aria-label="Меню">
-    <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Фотографии</a><a href="#video">Видео</a><a href="#booking">Бронь</a><a href="#gift">Сертификат</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a>
+    <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Фотографии</a><a href="#booking">Бронь</a><a href="#gift">Сертификат</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a>
   </nav>
 </div>
 <div id="stage" class="pre">
@@ -830,8 +792,8 @@ html.touch .atmo-bar{display:none}
 
   <div class="side award" id="award">
     <ul class="rates">
-      <li><span>Баня на 8</span><i class="dots" aria-hidden="true"></i><b>1 200 ₽/ч</b></li>
-      <li><span>Баня на 12</span><i class="dots" aria-hidden="true"></i><b>1 400 ₽/ч</b></li>
+      <li><span>Баня на 8 человек</span><i class="dots" aria-hidden="true"></i><b>1 200 ₽/ч</b></li>
+      <li><span>Баня на 12 человек</span><i class="dots" aria-hidden="true"></i><b>1 400 ₽/ч</b></li>
       <li><span>Чан</span><i class="dots" aria-hidden="true"></i><b>2 500 ₽</b></li>
     </ul>
   </div>
@@ -884,18 +846,6 @@ html.touch .atmo-bar{display:none}
 
 <div class="vapor" id="vapor" aria-hidden="true"></div>
 <canvas class="puff" id="puff" aria-hidden="true"></canvas>
-<div class="cine" id="cine" role="dialog" aria-modal="true" aria-label="Видео: заходим в парную" hidden>
-  <video id="cineVid" playsinline preload="none" poster="media/parnaya-wide-poster.webp"></video>
-  <span class="cine-steam" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span class="cine-pp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg></span>
-  <button type="button" class="cine-x" id="cineX" aria-label="Закрыть видео"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <span class="cine-bar" aria-hidden="true"><i id="cineBar"></i></span>
-  <div class="cine-end" id="cineEnd">
-    <p>Пар ждёт</p>
-    <a class="btn" id="cineBook" href="#booking">Забронировать</a>
-    <button type="button" class="link" id="cineAgain">Смотреть ещё раз</button>
-  </div>
-</div>
 <p class="puff-hint" id="puffHint" aria-hidden="true">Нажмите в любом месте, чтобы поддать пару</p>
 <div class="forest" id="forest" aria-hidden="true"><div class="forest-in" id="forestIn"><div class="fp"></div><video id="fogv" muted playsinline loop preload="none" poster="media/fog-poster.webp"></video></div></div>
 <main class="after">
@@ -1034,20 +984,6 @@ html.touch .atmo-bar{display:none}
         <figure class="at at-w"><div class="at-ph"><img src="img/atmo-dvor.webp" alt="Свой двор" loading="lazy" decoding="async"></div><figcaption><b>Свой двор</b><span>мангал и чан</span></figcaption></figure>
       </div>
       <div class="atmo-bar" aria-hidden="true"><span id="atmoBar"></span></div>
-    </div>
-  </section>
-  <section class="vids" id="video" aria-labelledby="video-title">
-    <header class="vids-head wrap" data-rv>
-      <h2 class="h2" id="video-title">Заходим в парную</h2>
-      <p class="lead">Стекло запотело. Протрите его пальцем или мышью и заходите внутрь.</p>
-    </header>
-    <div class="gl-frame">
-      <div class="glass" id="glass">
-        <video id="glVid" muted loop playsinline preload="none" poster="media/parnaya-wide-poster.webp" tabindex="-1" aria-hidden="true"></video>
-        <canvas id="glFog" aria-hidden="true"></canvas>
-        <p class="gl-hint" aria-hidden="true">Протрите стекло</p>
-        <button type="button" class="gl-go" id="glGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg><span>Смотреть видео<small>на весь экран</small></span></button>
-      </div>
     </div>
   </section>
   <section class="inside" id="inside" aria-labelledby="in-title">
@@ -1274,7 +1210,7 @@ html.touch .atmo-bar{display:none}
           <a class="btn" href="#booking">Забронировать баню</a>
         </div>
         <nav class="foot-nav" aria-label="Разделы">
-          <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Фотографии</a><a href="#video">Видео</a><a href="#booking">Бронь</a><a href="#gift">Сертификат</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a>
+          <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Фотографии</a><a href="#booking">Бронь</a><a href="#gift">Сертификат</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a>
         </nav>
       </div>
       <div class="foot-word" aria-hidden="true"><span data-rv data-rvd="0.00">Ж</span><span data-rv data-rvd="0.35">а</span><span data-rv data-rvd="0.70">р</span><span data-rv data-rvd="1.05">&nbsp;</span><span data-rv data-rvd="1.40">д</span><span data-rv data-rvd="1.75">а</span><span data-rv data-rvd="2.10">&nbsp;</span><span data-rv data-rvd="2.45">П</span><span data-rv data-rvd="2.80">а</span><span data-rv data-rvd="3.15">р</span></div>
@@ -2097,7 +2033,7 @@ const PUFF = (() => {
     }
   }
   document.addEventListener('click', e => {
-    if (e.target.closest('a,button,input,select,textarea,label,summary,.pano,.cal,.mnu,.nav,.cert,.glass,.cine')) return;
+    if (e.target.closest('a,button,input,select,textarea,label,summary,.pano,.cal,.mnu,.nav,.cert')) return;
     burst(e.clientX, e.clientY);
     hideHint();
   });
@@ -2122,122 +2058,10 @@ const PUFF = (() => {
   return { frame, showHint, hideHint };
 })();
 
-/* ============ WOW: fogged window in front of the steam-room film ============ */
-(function glassFilm() {
-  const TALL = { src: 'media/parnaya.mp4', poster: 'media/parnaya-poster.webp' };
-  const WIDE = { src: 'media/parnaya-wide.mp4', poster: 'media/parnaya-wide-poster.webp' };
-  const pick = () => innerWidth > innerHeight ? WIDE : TALL;
-  let F = null;
-  const box = $('#glass'), v = $('#glVid'), c = $('#glFog'), g = c.getContext('2d'), go = $('#glGo');
-  const cine = $('#cine'), cv = $('#cineVid'), bar = $('#cineBar'), end = $('#cineEnd');
-  const fog = document.createElement('canvas'), brush = document.createElement('canvas');
-  brush.width = brush.height = 128;
-  { const x = brush.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.55, 'rgba(0,0,0,.8)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); }
-  let W = 0, H = 0, R = 40, img = null, last = null, wiped = 0, timer = 0, steps = 0, visible = false, shown = false, demo = 0;
-  const shrink = (src, w, h) => { const o = document.createElement('canvas'); o.width = Math.max(1, Math.round(w)); o.height = Math.max(1, Math.round(h)); const x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, o.width, o.height); return o; };
-  function paint() {
-    const bw = box.clientWidth, bh = box.clientHeight; if (!bw || !img) return;
-    W = Math.min(1280, Math.round(bw * Math.min(devicePixelRatio || 1, 1.5))); H = Math.round(W * bh / bw);
-    c.width = fog.width = W; c.height = fog.height = H;
-    const f = fog.getContext('2d'), k = Math.max(W / img.width, H / img.height), cut = document.createElement('canvas');
-    cut.width = W >> 1; cut.height = H >> 1;
-    cut.getContext('2d').drawImage(img, (W - img.width * k) / 4, (H - img.height * k) / 4, img.width * k / 2, img.height * k / 2);
-    /* blur that works in every browser: shrink in steps, stretch back in steps */
-    let t = shrink(cut, W / 5, H / 5); t = shrink(t, W / 11, H / 11); t = shrink(t, W / 22, H / 22); t = shrink(t, W / 9, H / 9); t = shrink(t, W / 3, H / 3);
-    f.imageSmoothingQuality = 'high'; f.drawImage(t, 0, 0, W, H);
-    f.fillStyle = 'rgba(190,188,187,.5)'; f.fillRect(0, 0, W, H);
-    for (let i = 0; i < 46; i++) { const x = Math.random() * W, y = Math.random() * H, r = (W + H) / 2 * (.07 + Math.random() * .18), gr = f.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(240,238,236,.13)'); gr.addColorStop(1, 'rgba(240,238,236,0)'); f.fillStyle = gr; f.fillRect(x - r, y - r, r * 2, r * 2); }
-    const u = Math.min(W, H) / 600, dot = (x, y, r, col) => { f.fillStyle = col; f.beginPath(); f.arc(x, y, r, 0, 7); f.fill(); };
-    const drop = (x, y, r) => { dot(x, y + r * .35, r, 'rgba(50,28,14,.3)'); dot(x, y, r * .86, 'rgba(255,238,222,.2)'); dot(x - r * .28, y - r * .32, r * .32, 'rgba(255,252,246,.8)'); };
-    for (let i = 0, n = Math.min(620, W * H / 1500); i < n; i++) drop(Math.random() * W, Math.random() * H, (.8 + Math.pow(Math.random(), 3) * 5) * u);
-    for (let i = 0, n = Math.round(7 * Math.max(1, W / H)); i < n; i++) { const x = Math.random() * W, y = Math.random() * H * .65, len = (60 + Math.random() * 150) * u, gr = f.createLinearGradient(0, y, 0, y + len); gr.addColorStop(0, 'rgba(60,34,18,0)'); gr.addColorStop(1, 'rgba(60,34,18,.34)'); f.fillStyle = gr; f.fillRect(x - 1.6 * u, y, 3.2 * u, len); drop(x, y + len, 5 * u); }
-    g.globalCompositeOperation = 'source-over'; g.drawImage(fog, 0, 0);
-    R = Math.min(W, H) * .11;
-  }
-  function wipe(a, b, r = R) {
-    g.globalCompositeOperation = 'destination-out';
-    const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / (r * .22)));
-    for (let i = 1; i <= n; i++) { const x = a.x + (b.x - a.x) * i / n, y = a.y + (b.y - a.y) * i / n; g.drawImage(brush, x - r, y - r, r * 2, r * 2); }
-    wiped = performance.now(); steps = 0;
-    if (!timer) timer = setInterval(refog, 120);
-  }
-  /* the glass slowly mists over again */
-  function refog() {
-    if (performance.now() - wiped < 2800) return;
-    g.globalCompositeOperation = 'source-over'; g.globalAlpha = .045; g.drawImage(fog, 0, 0); g.globalAlpha = 1;
-    if (++steps > 90) { clearInterval(timer); timer = 0; }
-  }
-  const pos = e => { const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
-  const mine = () => { box.classList.add('used'); cancelAnimationFrame(demo); shown = true; };
-  c.addEventListener('pointerdown', e => { mine(); last = pos(e); wipe(last, last); });
-  c.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' && !last) return; const p = pos(e); mine(); wipe(last || p, p); last = p; });
-  for (const n of ['pointerup', 'pointercancel', 'pointerleave']) c.addEventListener(n, () => { last = null; });
-  /* one swipe by itself shows what to do */
-  function hint() {
-    if (shown || !W) return; shown = true;
-    const at = q => ({ x: W * (.16 + .68 * (.5 - .5 * Math.cos(q * Math.PI))), y: H * (.4 + .1 * Math.sin(q * Math.PI * 3) + .08 * q) });
-    let t0 = 0, p = at(0);
-    const step = t => { if (!t0) t0 = t; const q = Math.min(1, (t - t0) / 1600), n = at(q); wipe(p, n, R * 1.25); p = n; if (q < 1) demo = requestAnimationFrame(step); };
-    demo = requestAnimationFrame(step);
-  }
-  function load() {
-    const f = F = pick();
-    img = new Image(); img.onload = () => { if (f !== F) return; paint(); if (visible) setTimeout(hint, 700); }; img.src = f.poster;
-    v.poster = f.poster; v.preload = 'auto'; v.src = f.src; v._on = undefined;
-  }
-  const near = new IntersectionObserver(es => {
-    if (!es.some(e => e.isIntersecting)) return; near.disconnect(); load();
-  }, { rootMargin: '700px 0px' });
-  near.observe(box);
-  /* if the first play() came before the file was there, try again */
-  v.addEventListener('canplay', () => { if (visible && cine.hidden) play(v, true); });
-  new IntersectionObserver(es => {
-    visible = es[es.length - 1].isIntersecting;
-    if (cine.hidden) play(v, visible);
-    if (visible && W) setTimeout(() => { if (visible) hint(); }, 500);
-  }, { threshold: .45 }).observe(box);
-  let bw0 = 0, bh0 = 0;
-  new ResizeObserver(() => {
-    const w = box.clientWidth, h = box.clientHeight; if (Math.abs(w - bw0) <= 8 && Math.abs(h - bh0) <= 80) return;
-    bw0 = w; bh0 = h; if (F && F !== pick()) load(); else paint();
-  }).observe(box);
-
-  /* full screen, muted (the only sound on the site is the background track): the window opens up */
-  function resume() { const r = cv.play(); if (r && r.catch) r.catch(() => cine.classList.add('paused')); }
-  function replay() { end.classList.remove('show'); cine.classList.remove('paused'); bar.style.transform = 'scaleX(0)'; try { cv.currentTime = 0; } catch (e) {} resume(); }
-  function open() {
-    const r = box.getBoundingClientRect();
-    cine.hidden = false; const f = F || pick(); if (cv.getAttribute('src') !== f.src) cv.src = f.src;
-    cv.muted = true; replay(); v.pause(); v._on = undefined;
-    if (lenis) lenis.stop(); ROOT.classList.add('lock');
-    if (!RM && cine.animate) cine.animate([{ clipPath: `inset(${Math.max(0, r.top)}px 0px ${Math.max(0, innerHeight - r.bottom)}px 0px)` }, { clipPath: 'inset(0px 0px 0px 0px)' }], { duration: 700, easing: 'cubic-bezier(.7,0,.2,1)' });
-    cine.classList.remove('go'); void cine.offsetWidth; cine.classList.add('go');
-    $('#cineX').focus({ preventScroll: true });
-  }
-  function close(back) {
-    if (cine.hidden) return;
-    cv.pause(); cine.hidden = true; end.classList.remove('show');
-    ROOT.classList.remove('lock'); if (lenis && introDone) lenis.start();
-    if (visible) play(v, true);
-    if (back) go.focus({ preventScroll: true });
-  }
-  go.addEventListener('click', open);
-  $('#cineX').addEventListener('click', () => close(true));
-  $('#cineAgain').addEventListener('click', replay);
-  $('#cineBook').addEventListener('click', () => close(false));
-  cv.addEventListener('click', () => { if (cv.paused) resume(); else cv.pause(); });
-  cv.addEventListener('play', () => cine.classList.remove('paused'));
-  cv.addEventListener('pause', () => { if (!cv.ended) cine.classList.add('paused'); });
-  cv.addEventListener('timeupdate', () => { if (cv.duration) bar.style.transform = `scaleX(${cv.currentTime / cv.duration})`; });
-  cv.addEventListener('ended', () => end.classList.add('show'));
-  addEventListener('keydown', e => { if (e.key === 'Escape') close(true); });
-})();
-
-/* ============ WOW: day / night (stars and fireflies are plain CSS animations) ============ */
+/* ============ WOW: day / night by the visitor's clock (stars and fireflies are plain CSS animations) ============ */
 (function sky() {
   const hour = new Date().getHours();
-  let mode = (hour >= 19 || hour < 6) ? 'night' : 'day', built = false;
-  try { const m = localStorage.getItem('zdp-time'); if (m) mode = m; } catch (e) {}
+  const mode = (hour >= 19 || hour < 6) ? 'night' : 'day'; let built = false;
   function build() {
     if (built) return; built = true;
     const box = $('#stars');
@@ -2250,7 +2074,6 @@ const PUFF = (() => {
   }
   const apply = () => { if (mode === 'night') build(); ROOT.dataset.time = mode; };
   apply();
-  $('#dnBtn').addEventListener('click', () => { mode = mode === 'night' ? 'day' : 'night'; apply(); try { localStorage.setItem('zdp-time', mode); } catch (e) {} });
 })();
 
 /* ============ WOW: atmosphere strip (pinned on desktop, native swipe on touch) ============ */
