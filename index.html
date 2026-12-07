@@ -1575,9 +1575,10 @@ else {
   const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
   const kind = d => HOL.includes(pad(d.getMonth() + 1) + '-' + pad(d.getDate())) ? 'hd' : ([5, 6, 0].includes(d.getDay()) ? 'we' : 'wd');
   const minH = k => k === 'wd' ? 2 : 3;
-  /* opening hours: weekdays 14:00–00:00, Saturday, Sunday and holidays 12:00–00:00 */
-  const openH = d => kind(d) === 'hd' || [6, 0].includes(d.getDay()) ? 12 : 14, CLOSE = 24;
-  const lastStart = d => CLOSE - minH(kind(d));
+  /* opening hours: weekdays 14:00–00:00, Saturday, Sunday and holidays 12:00–00:00; 31 December until 22:30 (owner 07.12) */
+  const openH = d => kind(d) === 'hd' || [6, 0].includes(d.getDay()) ? 12 : 14;
+  const closeH = d => d.getMonth() === 11 && d.getDate() === 31 ? 22.5 : 24;
+  const lastStart = d => closeH(d) - minH(kind(d));
   const fmtH = h => String(h).replace('.', ',');
   const $$ = id => document.getElementById(id);
   /* the bathhouse clock: Tomsk, UTC+7, wherever the visitor is */
@@ -1626,15 +1627,15 @@ else {
   const dayFrom = d => +d === +today ? Math.max(openH(d), firstHour()) : openH(d);
   function starts(b, d) { const mh = minH(kind(d)), r = []; for (let h = dayFrom(d); h <= lastStart(d); h += .5) if (isFree(b, d, h, mh)) r.push(h); return r; }
   /* the latest end for a visit that starts at a: before the next booking and its cleaning, and by closing time */
-  function maxEnd(b, d, a) { let e = a; while (e + .5 <= CLOSE && isFree(b, d, a, e + .5 - a)) e += .5; return e; }
+  function maxEnd(b, d, a) { let e = a; while (e + .5 <= closeH(d) && isFree(b, d, a, e + .5 - a)) e += .5; return e; }
   const dayState = (b, d) => { if (!has(d)) return ''; const n = starts(b, d).length; return !n ? 'full' : n < (lastStart(d) - dayFrom(d)) * 2 + 1 ? 'part' : 'free'; };
   /* free windows of a bath type: for each bath, the time between bookings minus cleaning, at least one minimum visit long */
   function windows(b, d) {
-    const lo = dayFrom(d), mh = minH(kind(d)), out = [];
+    const lo = dayFrom(d), mh = minH(kind(d)), C = closeH(d), out = [];
     for (const u of unitsFor(b)) {
       let a = lo;
       const bs = spans(u, d).map(x => [x[0] - GAP, x[1] + GAP]).sort((p, q) => p[0] - q[0]);
-      for (const [x0, x1] of [...bs, [CLOSE, CLOSE]]) { const z = Math.min(x0, CLOSE); if (z - a >= mh) out.push([a, z]); a = Math.max(a, x1); }
+      for (const [x0, x1] of [...bs, [C, C]]) { const z = Math.min(x0, C); if (z - a >= mh) out.push([a, z]); a = Math.max(a, x1); }
     }
     out.sort((p, q) => p[0] - q[0] || q[1] - p[1]);
     return out.filter((x, i) => !out.some((y, j) => j !== i && y[0] <= x[0] && y[1] >= x[1] && (y[0] !== x[0] || y[1] !== x[1] || j < i)));
@@ -1665,10 +1666,10 @@ else {
       const ds = dayState(b, st.date);
       info.textContent = busyText(b, st.date); info.className = ds;
       if (b === st.banya && !st.chan && ds !== 'full' && UNITS[b].length > 1) info.textContent += `, на ${hm(st.start)} свободно ${freeUnits(b, st.date, st.start, st.hours).length} из ${UNITS[b].length}`;
-      const ok = starts(b, st.date), fr = document.createDocumentFragment(), o = openH(st.date);
+      const ok = starts(b, st.date), fr = document.createDocumentFragment(), o = openH(st.date), cl = closeH(st.date);
       const mine = b === st.banya && ok.includes(st.start), lim = mine ? maxEnd(b, st.date, st.start) : 0;
-      hrs.style.setProperty('--n', CLOSE - o);
-      for (let h = o; h < CLOSE; h++) {
+      hrs.style.setProperty('--n', Math.ceil(cl) - o);
+      for (let h = o; h < cl; h++) {
         const c = document.createElement('button'), past = h < dayFrom(st.date), taken = !past && !isFree(b, st.date, h, 1);
         const go = ok.includes(h) ? h : ok.includes(h + .5) ? h + .5 : 0;
         const endAt = mine && st.pick === 'end' && h + 1 > st.start + .5 && h < lim ? Math.min(h + 1, lim) : 0;
@@ -1780,7 +1781,7 @@ else {
   }
   function update() {
     const mh = minH(kind(st.date)); if (st.hours < mh) st.hours = mh;
-    const from = dayFrom(st.date), o = openH(st.date), last = lastStart(st.date);
+    const from = dayFrom(st.date), o = openH(st.date), cl = closeH(st.date), last = lastStart(st.date);
     const ok = starts(st.banya, st.date), full = has(st.date) && !ok.length;
     const so = document.createDocumentFragment();
     for (let h = from; h <= last; h += .5) { const op = new Option(hm(h) + (has(st.date) && !ok.includes(h) ? ', занято' : ''), h); op.disabled = !full && !ok.includes(h); so.appendChild(op); }
@@ -1788,7 +1789,7 @@ else {
     st.start = Math.min(last, Math.max(st.want || 18, from));
     if (ok.length && !ok.includes(st.start)) st.start = ok.reduce((p, h) => Math.abs(h - st.start) < Math.abs(p - st.start) ? h : p);
     startSel.value = st.start; startSel.disabled = full || from > last;
-    const lim = full ? CLOSE : maxEnd(st.banya, st.date, st.start);
+    const lim = full ? cl : maxEnd(st.banya, st.date, st.start);
     st.hours = Math.min(Math.max(st.hours, mh), lim - st.start); if (st.hours < mh) st.hours = mh;
     const eo = document.createDocumentFragment();
     for (let e = st.start + mh; e <= Math.max(lim, st.start + mh); e += .5) eo.appendChild(new Option(hm(e), e));
@@ -1796,8 +1797,8 @@ else {
     const c = calc();
     guestsOut.textContent = st.guests;
     $$('gMinus').disabled = st.guests <= 1;
-    $$('openHint').textContent = `работаем ${hm(o)}–00:00`;
-    $$('hoursHint').textContent = `${fmtH(st.hours)} ч` + (lim < CLOSE && st.start + st.hours >= lim && !full ? ', дальше занято' : st.hours <= mh ? `, минимум ${mh} ч` : st.hours < 4 ? ', с 4 ч дешевле' : ', скидка 100 ₽/ч');
+    $$('openHint').textContent = `работаем ${hm(o)}–${hm(cl)}`;
+    $$('hoursHint').textContent = `${fmtH(st.hours)} ч` + (lim < cl && st.start + st.hours >= lim && !full ? ', дальше занято' : st.hours <= mh ? `, минимум ${mh} ч` : st.hours < 4 ? ', с 4 ч дешевле' : ', скидка 100 ₽/ч');
     $$('guestHint').textContent = c.extraG ? `${c.extraG} сверх нормы, +100 ₽/ч за каждого` : `вместимость ${CAP[st.banya]} гостей`;
     $$('sumTitle').textContent = st.banya === 8 ? 'Баня на 8 человек' : 'Большая баня на 12 человек';
     $$('sumWhen').textContent = full ? `${st.date.getDate()} ${MONG[st.date.getMonth()]}: ${st.chan ? 'чан здесь занят, выберите другую дату или баню' : 'всё занято, выберите другую дату или баню'}` : when();
